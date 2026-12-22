@@ -11,5 +11,6 @@ import Layout from '../components/Layout.astro';
 <p>In <a href="/experiments/002-backprop/">Experiment 002</a>, the hand calculation, numerical estimate and PyTorch use the same four inputs. Check the two partial derivatives separately. Agreement on these cases does not prove correctness on all inputs.</p>
 <p>For <a href="/experiments/003-activations/">Experiment 003</a>, the chart replays recorded predictions from seed 0. Check the straight lines against the analytic training fit, 3/8. Recompute the midpoint error on the 16 held-out inputs, then compare the final medians across all five seeds.</p>
 <p>For <a href="/experiments/004-bigrams/">Experiment 004</a>, test one character of context against no context. Check the entire learned probability table against smoothed counts, separately from the scores on held-out text.</p>
+<p>For <a href="/experiments/005-embeddings/">Experiment 005</a>, rescore the full table on the new sentences. Compare each embedding width’s median over five initializations to this baseline, not the previous test score.</p>
 <p>To document a new comparison, use the <a href="https://github.com/jaredchu/model-lab/blob/main/experiments/template.md">experiment template</a>. It separates the prediction, inputs, measured results and limits.</p>
 </article></Layout>

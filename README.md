@@ -49,6 +49,7 @@ learning rate for neural networks.
 | [02 · Backpropagation](learn/02-backpropagation.md) | How can two nonzero gradients cancel? | [Hand gradients vs. PyTorch](https://lab.jaredchu.com/experiments/002-backprop/) · [Recorded CPU results](experiments/002-backprop.json) |
 | [03 · Neural networks](learn/03-neural-networks.md) | Can a hidden layer bend a line? | [Compare four CPU models](https://lab.jaredchu.com/experiments/003-activations/) · [Training code](learn/activations.py) · [Five-seed results](experiments/003-activations.json) |
 | [04 · Character bigrams](learn/04-bigrams.md) | How much does one preceding character tell us? | [Try the predictor](https://lab.jaredchu.com/learn/bigrams/) · [Compare perplexities](https://lab.jaredchu.com/experiments/004-bigrams/) · [Text and training code](learn/bigrams.py) · [Count and neural predictions](experiments/004-bigrams.json) |
+| [05 · Token embeddings](learn/05-embeddings.md) | How many numbers does each character need? | [Work out a dot product](https://lab.jaredchu.com/learn/embeddings/) · [Compare three widths](https://lab.jaredchu.com/experiments/005-embeddings/) · [Training code](learn/embeddings.py) · [All CPU runs](experiments/005-embeddings.json) |
 
 Run `python3 learn/backprop.py` to compare the chain rule with central
 differences. [Lesson 02](learn/02-backpropagation.md) includes the optional

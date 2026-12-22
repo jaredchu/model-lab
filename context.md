@@ -57,9 +57,19 @@ from 18.36 to 11.69. The neural layer approximated the same smoothed distributio
 [held-out results](https://lab.jaredchu.com/experiments/004-bigrams/).
 [Source revision b6d6bff](https://github.com/jaredchu/model-lab/tree/b6d6bff215e0713ff95f31198f946f801f93adf1).
 
+## Lesson 05 and Experiment 005 — 2026-12-22
+
+[Embeddings](learn/05-embeddings.md) and [CPU results](experiments/005-embeddings.json):
+with one character of context, width 4 used 224 parameters vs. 784 and added
+0.132 median bits per target on eight new synthetic sentences. It met the
+0.25-bit teaching margin but the full table predicted better. This is not
+the test set from Lesson 04. [Try the dot products](https://lab.jaredchu.com/learn/embeddings/)
+and [compare the three widths](https://lab.jaredchu.com/experiments/005-embeddings/).
+[Source revision caab13d](https://github.com/jaredchu/model-lab/tree/caab13d79097d9f6533b95b17c30931b8451f66d).
+
 ## Next
 
-1. Compare learned token embeddings against the full bigram table on CPU.
-   Keep the one-character context fixed. Use fresh sentences for evaluation.
+1. Study the [two-coordinate exercise](learn/05-embeddings.md). Causal attention
+   is proposed for Lesson 06, not yet implemented.
 2. Before any paid pilot, separately verify operator approval, restricted network
    access, enforceable expiry, billing, durable storage and independent cleanup.

@@ -1,0 +1,46 @@
+---
+import Layout from '../../components/Layout.astro';
+import Byline from '../../components/Byline.astro';
+import Citation from '../../components/Citation.astro';
+import {pageFor} from '../../notebook.mjs';
+import data from '../../../../experiments/005-embeddings.json';
+const page = pageFor(Astro.url.pathname);
+const {full, embeddings, primary_width, margin_bits} = data;
+const primary = embeddings.find(row=>row.width===primary_width)!;
+const bits = (x:number)=>x.toFixed(4);
+---
+<Layout title="Embedding width vs. a full character bigram table"
+  description="Compare the parameter counts and held-out scores of three embedding widths and a full table. Inspect all 15 embedding fits on the same synthetic text."><article>
+<p class="tag">{page.series}</p><h1>What does a smaller table cost?</h1>
+<Byline/>
+<p class="lead">Width {primary_width} used {primary.parameters} parameters instead of {full.parameters}. Its median cost rose by {primary.delta_bits.toFixed(3)} bits per predicted character. The full table was more accurate on this test.</p>
+<h2>Set a target before fitting</h2>
+<p>Can width {primary_width} use less than half the parameters and stay within {margin_bits} extra bits per character of a full neural bigram? Yes on this split. The margin is a teaching target, not a statistical test. Lower is better for both metrics.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Comparison of parameter counts and prediction costs"><table>
+<caption>Held-out scores · one full table, medians of five seeds per width</caption>
+<thead><tr><th>Model</th><th>Parameters</th><th>Bits / character</th><th>Perplexity</th></tr></thead><tbody>
+<tr><th scope="row">Full</th><td>{full.parameters}</td><td>{bits(full.test.bits)}</td><td>{full.test.perplexity.toFixed(2)}</td></tr>
+{embeddings.map(row=><tr><th scope="row">Width {row.width}</th><td>{row.parameters}</td><td>{bits(row.median_bits)}</td><td>{row.median_perplexity.toFixed(2)}</td></tr>)}
+</tbody></table></div>
+<details><summary>All runs, including training scores</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Individual fits"><table><caption>Mean bits per predicted character</caption>
+<thead><tr><th>Model</th><th>Seed</th><th>Train</th><th>Test</th></tr></thead><tbody>
+<tr><th scope="row">Full</th><td>None</td><td>{bits(full.train.bits)}</td><td>{bits(full.test.bits)}</td></tr>
+{embeddings.flatMap(row=>row.runs.map(run=><tr><th scope="row">Width {row.width}</th><td>{run.seed}</td><td>{bits(run.train.bits)}</td><td>{bits(run.test.bits)}</td></tr>))}
+</tbody></table></div></details>
+<h2>Keep the same input</h2>
+<p>Use the 28 symbols and 24 synthetic training sentences from <a href="/experiments/004-bigrams/">Experiment 004</a>. The baseline learns 28 × 28 scores directly. The others learn two tables with 28 rows and 2, 4 or 8 columns, without biases. A <a href="/learn/embeddings/">dot product</a> gives each score. Every model sees only the previous character.</p>
+<p>Start the full table at zero. For each width, initialize input vectors from a standard normal distribution with seeds 0–4 and output vectors at zero. All models start with uniform probabilities. Add {data.alpha} to every training count, then minimize the weighted mean negative log probability in natural units. Run full-batch Adam with learning rate {data.rate} and other defaults for {data.steps} updates. Score the last update, without selecting a checkpoint.</p>
+<p>We wrote eight new test sentences before fitting, separate from the earlier test. Supply the true previous character, skip the first symbol of each sentence and never join sentences. Average −log₂ probability over {full.test.pairs} test targets. Perplexity is two raised to that average. Do not compare these scores to the old split.</p>
+<details><summary>Read the eight test sentences</summary><ul>{data.test_lines.map(line=><li>{line}</li>)}</ul></details>
+<h2>Reproduce on CPU</h2>
+<p>From the repository root with <a href="https://docs.astral.sh/uv/">uv</a> (may download packages):</p>
+<pre>{`uv run --no-project --python 3.12 \\
+  --with torch==${data.torch} --with numpy==2.5.5 \\
+  python -m learn.embeddings --json`}</pre>
+<p>Apple M4 CPU, one thread, float64, $0 cloud spend. The baseline uses <code>learn/bigrams.py</code> from Lesson 04.</p>
+{page.draft ? <p>Local draft: <code>learn/embeddings.py</code> and <code>experiments/005-embeddings.json</code>.</p> : <p><a href={page.source+'learn/embeddings.py'}>Training code</a> · <a href={page.source+'learn/bigrams.py'}>Baseline and data</a> · <a href={page.source+'experiments/005-embeddings.json'}>All scores</a></p>}
+<h2>Limitations</h2>
+<p>These short texts share vocabulary and style. Neighboring pairs overlap. The seeds vary initialization, not the test set. Equal update counts do not guarantee convergence or equal compute. We measured parameter counts, not speed or memory use. Nothing here tests longer context or word meanings.</p>
+{!page.draft && <Citation/>}
+</article></Layout>

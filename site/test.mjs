@@ -81,3 +81,26 @@ test('only the last character matters for a bigram; a unigram ignores even that'
   assert.deepEqual(predict('l','Unigram'),predict('p','Unigram'));
   for(const prefix of ['', 'X', '2abc', 'é']) assert.deepEqual(predict(prefix,'Counts'),[]);
 });
+
+import compression from '../experiments/005-embeddings.json' with {type:'json'};
+test('the six worked dot products recover their 28-way probabilities',()=>{
+  const examples=compression.embeddings.find(r=>r.width===2).runs.find(r=>r.seed===0).examples;
+  assert.deepEqual(examples.map(e=>e.context+e.target),['ll','lo','le','pl','po','pe']);
+  for(const {terms:[a,b],denominator,probability} of examples){
+    assert.ok(Math.abs(Math.exp(a+b)/denominator-probability)<1e-12);
+  }
+  const [lo,po]=examples.filter(e=>e.target==='o');
+  assert.ok(lo.terms[0]+lo.terms[1]>po.terms[0]+po.terms[1]);
+  assert.ok(lo.probability<po.probability);
+});
+test('the width comparison uses the new test scores and all five seeds',()=>{
+  const {full,embeddings}=compression;
+  assert.equal(full.test.pairs,234);
+  for(const row of embeddings){
+    assert.deepEqual(row.runs.map(r=>r.seed),[0,1,2,3,4]);
+    const middle=row.runs.map(r=>r.test.bits).sort((a,b)=>a-b)[2];
+    assert.equal(row.median_bits,middle);
+    assert.equal(row.delta_bits,middle-full.test.bits);
+    assert.ok(row.delta_bits>0);
+  }
+});

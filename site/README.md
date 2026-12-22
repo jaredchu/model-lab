@@ -48,3 +48,8 @@ with `--torch --json` and compare [Experiment 004](../experiments/004-bigrams.js
 The predictor recomputes smoothed counts from that file and reads the fitted
 probabilities directly. Browser samples are random; they need not match the
 seeded Python sample. Test `hell`, `bell`, `help`, a space and invalid text.
+
+For Lesson 05, [replay the CPU fits](../learn/05-embeddings.md) with `--json`
+and compare [Experiment 005](../experiments/005-embeddings.json). The six
+worked predictions show width 2, seed 0. Use the two dot-product terms and
+full 28-way denominator, not a softmax over the three examples per context.

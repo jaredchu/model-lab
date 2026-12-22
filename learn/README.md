@@ -31,9 +31,12 @@ Fit a parabola with four models. Explain why 49 parameters can still draw only a
 
 Count pairs of characters and train a softmax layer. Can it tell “hell” from “bell”?
 
+## [05 — Token embeddings](05-embeddings.md)
+
+Replace the full bigram table with two smaller tables. How much accuracy does that cost?
+
 ## Roadmap (proposed, not implemented)
 
-- Learn a vector per token and compare with the full bigram table.
 - Implement causal attention and train a tiny transformer locally.
 - Compare a fixed prompt, examples, deterministic validation and LoRA on unseen
   agent tasks. Keep related scenarios in one split and report regressions, not just wins.
