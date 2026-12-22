@@ -6,6 +6,7 @@ import {pageFor} from '../notebook.mjs';
 interface Props {heading:string; takeaway:string; bridge:string; title?:string;}
 const {heading,takeaway,bridge,title}=Astro.props;
 const step=stepFor(Astro.url.pathname)!;
+const page=pageFor(step.path);
 const previous=steps[step.index-1];
 const part=parts.find(p=>p.id===step.part)!;
 const evidence=step.experiment && pageFor(step.experiment);
@@ -19,6 +20,7 @@ const evidence=step.experiment && pageFor(step.experiment);
       <strong>Before this</strong> {previous ? <a href={previous.path}>{previous.label}</a> : 'Basic arithmetic. No coding required.'}
     </p>
     <slot/>
+    {page.lessonSource && <p><a href={`${page.source}site/src/pages/learn/${step.slug}.astro`}>View lesson source</a></p>}
     {evidence && <p class="evidence"><span>Optional experiment</span><a href={evidence.path}>{evidence.label}</a></p>}
     <section class="recap">
       <h2>What to remember</h2>

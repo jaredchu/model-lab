@@ -7,8 +7,18 @@ const first = {published:'2026-12-22', modified:'2026-12-22', revision};
 const activations = {published:'2026-12-22', modified:'2026-12-22', revision:'73bba1388456c25dc7c73c032ee0f73273a4df16'};
 const bigrams = {published:'2026-12-22', modified:'2026-12-22', revision:'b6d6bff215e0713ff95f31198f946f801f93adf1'};
 const embeddings = {published:'2026-12-22', modified:'2026-12-22', revision:'caab13d79097d9f6533b95b17c30931b8451f66d'};
+// Keep the original Python pins and experiment dates. The guided lessons
+// have a separate edition date; unlisted future pages stay drafts.
+const edition = '2026-12-23';
+const courseRevision = '41c959ce8310035e5abe2f4ff069364e6f942e8b';
+const added = {published:edition, modified:edition, revision:courseRevision, lessonSource:true};
 const published = {
-  'gradient-descent': first, backpropagation: first, 'neural-networks': activations, bigrams, embeddings,
+  'what-is-a-model': added, predictions: added, loss: added, gradients: added,
+  'gradient-descent': {...first, modified:edition}, 'train-a-model': added,
+  neurons: added, 'forward-pass': added, backpropagation: {...first, modified:edition},
+  'neural-networks': {...activations, modified:edition}, 'fit-a-curve': added,
+  tokens: added, bigrams: {...bigrams, modified:edition}, softmax: added,
+  perplexity: added, embeddings: {...embeddings, modified:edition}, 'generate-text': added,
 };
 const summaries = {
   ...Object.fromEntries(steps.map(step=>[step.slug,step.summary])),

@@ -6,7 +6,7 @@ change a **learning rate**, watch a model overshoot its target, and check
 backpropagation against PyTorch. The first two lessons need no GPU, account
 or third-party packages.
 
-[Try the interactive chart](https://lab.jaredchu.com/learn/gradient-descent/) · [Lessons](learn/README.md) · [How we check results](https://lab.jaredchu.com/methodology/)
+[Start the course](https://lab.jaredchu.com/learn/what-is-a-model/) · [Course outline](https://lab.jaredchu.com/learn/) · [Python exercises](learn/README.md) · [How we check results](https://lab.jaredchu.com/methodology/)
 
 ## Run your first experiment
 
@@ -41,9 +41,17 @@ The weight jumps across the answer, `3`, without getting closer. The
 threshold depends on the data and loss function. It is not a recommended
 learning rate for neural networks.
 
-## Lessons and reproducible experiments
+## Course and reproducible experiments
 
-| Lesson | Question | Evidence |
+The [guided course](https://lab.jaredchu.com/learn/) has 14 short lessons
+and three practice labs. Train a one-weight model, fit a curve and generate
+text one character at a time. Experiments are optional. Completion and your
+last step are stored in this browser when storage is available.
+
+The five original Python exercises below retain their filenames and experiment
+numbers. Their course counterparts are lessons 05, 08, 09, 11 and 14.
+
+| Python exercise | Question | Evidence |
 | --- | --- | --- |
 | [01 · Gradient descent](learn/gradient.py) | When does a larger step make training worse? | [Six learning rates](https://lab.jaredchu.com/experiments/001-learning-rate/) · [Full trajectories](https://lab.jaredchu.com/results.json) |
 | [02 · Backpropagation](learn/02-backpropagation.md) | How can two nonzero gradients cancel? | [Hand gradients vs. PyTorch](https://lab.jaredchu.com/experiments/002-backprop/) · [Recorded CPU results](experiments/002-backprop.json) |
@@ -52,7 +60,7 @@ learning rate for neural networks.
 | [05 · Token embeddings](learn/05-embeddings.md) | How many numbers does each character need? | [Work out a dot product](https://lab.jaredchu.com/learn/embeddings/) · [Compare three widths](https://lab.jaredchu.com/experiments/005-embeddings/) · [Training code](learn/embeddings.py) · [All CPU runs](experiments/005-embeddings.json) |
 
 Run `python3 learn/backprop.py` to compare the chain rule with central
-differences. [Lesson 02](learn/02-backpropagation.md) includes the optional
+differences. [Exercise 02](learn/02-backpropagation.md) includes the optional
 PyTorch comparison, whose command requires [uv](https://docs.astral.sh/uv/getting-started/installation/)
 and downloads dependencies. The four constructed cases test derivatives, not model
 accuracy on real-world data.

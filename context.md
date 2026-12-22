@@ -67,9 +67,21 @@ the test set from Lesson 04. [Try the dot products](https://lab.jaredchu.com/lea
 and [compare the three widths](https://lab.jaredchu.com/experiments/005-embeddings/).
 [Source revision caab13d](https://github.com/jaredchu/model-lab/tree/caab13d79097d9f6533b95b17c30931b8451f66d).
 
+## Guided course — 2026-12-23
+
+The owner chose a linear path before attention. [Start the course](https://lab.jaredchu.com/learn/what-is-a-model/)
+or [browse the syllabus](https://lab.jaredchu.com/learn/). The [course source 41c959c](https://github.com/jaredchu/model-lab/tree/41c959ce8310035e5abe2f4ff069364e6f942e8b)
+organizes the [outline](site/src/course.mjs) into three parts. The site offers
+14 short lessons and three labs on learning, networks and language.
+The five lesson URLs keep their existing examples and evidence links. Course
+numbers no longer match the original exercise filenames or experiment numbers.
+The research reports are optional, with navigation back into the course.
+Completion is explicit and local to the browser. Parts IV–VI are plans only.
+
 ## Next
 
-1. Study the [two-coordinate exercise](learn/05-embeddings.md). Causal attention
-   is proposed for Lesson 06, not yet implemented.
+1. Study Parts I–III, starting with the first prediction. Collect feedback on
+   missing explanations before developing Part IV on attention. Keep the
+   [reading path checks](site/README.md#guided-course) alongside the experiments.
 2. Before any paid pilot, separately verify operator approval, restricted network
    access, enforceable expiry, billing, durable storage and independent cleanup.
