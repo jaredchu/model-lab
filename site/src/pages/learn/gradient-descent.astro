@@ -1,0 +1,19 @@
+---
+import Layout from '../../components/Layout.astro';
+import Plot from '../../components/Plot.astro';
+---
+<Layout title="Gradient descent"><article>
+<p class="tag">Lesson 01 / Training</p><h1>One weight, one step</h1>
+<p class="lead">A model predicts <i>y = w × x</i>. Its only adjustable number is the weight <i>w</i>. It starts at zero. What should the first update be?</p>
+<table><tbody><tr><th scope="row">Input x</th><td>−2</td><td>−1</td><td>1</td><td>2</td></tr><tr><th scope="row">Target y</th><td>−6</td><td>−3</td><td>3</td><td>6</td></tr></tbody></table>
+<h2>Measure the miss</h2>
+<p>All four predictions start at zero. Squaring their errors gives 36, 9, 9 and 36. Their average, the mean squared error (MSE), is 22.5. Squaring keeps errors of opposite signs from cancelling.</p>
+<h2>Which way is downhill?</h2>
+<p>The slope of one squared error with respect to <i>w</i> is <i>2x(wx − y)</i>. Average those four slopes at zero. The gradient is (−24 − 6 − 6 − 24) / 4 = −15. Increasing the weight a little will reduce the loss.</p>
+<p>Subtract the gradient multiplied by a learning rate. At 0.10, the first update is:</p>
+<pre>0 − 0.10 × (−15) = 1.5</pre>
+<p>That's half the distance to 3. The remaining distance halves again on every step, so the squared error falls fourfold. At 0.30 the distance also halves, but the weight switches sides each time.</p>
+<h2>Make a prediction</h2><p>Try 0.10 and 0.30. Then try 0.40. Is the height of each bounce shrinking?</p>
+<Plot/>
+<h2>Find the boundary</h2><p>For these four points the average gradient simplifies to <i>5(w − 3)</i>. Each step multiplies the signed distance from 3 by <i>1 − 5 × rate</i>. The distance shrinks only if the multiplier’s magnitude is below one. That gives <strong>0 &lt; rate &lt; 0.40</strong>. Different data can change this interval.</p>
+<a class="cta" href="/experiments/001-learning-rate/">Compare the six runs →</a></article></Layout>

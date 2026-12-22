@@ -1,0 +1,20 @@
+---
+import Layout from '../../components/Layout.astro';
+---
+<Layout title="Backpropagation"><article>
+<p class="tag">Lesson 02 / Training</p><h1>One weight, two paths</h1>
+<p class="lead">A weight can affect a prediction in more than one place. What happens if we follow just one path back from the loss?</p>
+<p>In <a href="/learn/gradient-descent/">Lesson 01</a> we subtracted a gradient to update a weight. This time we’ll work out where that gradient comes from. We use the same number <i>w</i> twice, first to compute a hidden value <i>h</i>, then to multiply that value.</p>
+<pre>{`h = w × x + b
+prediction = w × h
+loss = (prediction − target)²`}</pre>
+<h2>Run it forward</h2><p>Take x = 2, target = 1, w = 1 and bias b = 1. The hidden value is 3, so the prediction is 3. The error is 2 and the loss is 4. Now work backward: the derivative of the loss with respect to the prediction is twice the error, or 4. Call this <i>g</i>.</p>
+<h2>Follow both paths</h2>
+<ol><li><strong>Direct.</strong> Holding h fixed, the prediction changes by h per unit of w. The contribution is g × h = 4 × 3 = <strong>12</strong>.</li>
+<li><strong>Through h.</strong> The loss gradient at h is g × w = 4. The hidden value changes by x per unit of w, so this path contributes 4 × 2 = <strong>8</strong>.</li></ol>
+<p>Since the same w affects both paths, add the contributions. The weight gradient is 20, not 12. The bias enters only through h, with derivative 1, so its gradient is 4.</p>
+<h2>Can the two paths cancel?</h2>
+<p>Change only b, from 1 to −4. Before opening the answer, work out the prediction, the loss and both contributions. Would gradient descent move either parameter?</p>
+<details><summary>Check your calculation</summary><p>Both h and the prediction become −2. The loss is 9 and g is −6. The direct contribution is (−6) × (−2) = 12. The indirect contribution is (−6) × 1 × 2 = −12. They cancel. A plain gradient step leaves w unchanged, but the bias gradient is −6, so a positive learning rate increases b.</p></details>
+<p>A zero derivative for one parameter does not mean that the model fits the data.</p>
+<a class="cta" href="/experiments/002-backprop/">Check against PyTorch →</a></article></Layout>

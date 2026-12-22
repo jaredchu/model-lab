@@ -1,0 +1,25 @@
+# Model Lab context
+
+Start with the [README](README.md) and [learning path](learn/README.md).
+This is a collection of small training experiments, not a provisioning system.
+The [interactive notebook](https://lab.jaredchu.com/) is a separate static
+Cloudflare Pages deployment. A Git push does not deploy it.
+
+## First public source edition — 2026-12-22
+
+- [MIT license](LICENSE). Keep private configuration, checkpoints and operator
+  balances outside the repository. Only publish the [site build](site/README.md).
+- [Lesson 01](learn/README.md) explores six learning rates. The first seven-page
+  site shipped independently. The revised chart shows the entire 0.41 trajectory.
+- [Lesson 02](learn/02-backpropagation.md) covers gradients through a shared
+  weight. [Experiment 002](experiments/002-backprop.json) records four CPU cases:
+  all eight hand derivatives matched PyTorch. This is a check, not a training run.
+- The optional planner reads the FPT GPU catalog. A separate provider calculator
+  returned HTTP 405 during exploration. Estimates exclude storage and extras;
+  balances are manual. No resource-changing API calls are implemented.
+
+## Next
+
+1. Fit a nonlinear curve and compare with a linear baseline on held-out inputs.
+2. Before any paid pilot, separately verify operator approval, restricted network
+   access, enforceable expiry, billing, durable storage and independent cleanup.

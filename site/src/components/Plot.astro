@@ -1,0 +1,38 @@
+---
+import {run,x,y,points,summary} from '../model.mjs';
+const initial=run(.30);
+---
+<figure>
+  <figcaption><span class="tag">Weight vs. step</span><span id="behavior">Converging · zigzag</span></figcaption>
+  <svg viewBox="0 0 494 258" role="img" aria-labelledby="chart-title"><title id="chart-title">Model weight over twelve steps, with target weight three</title>
+    {[-3,-1,1,3,5,7,9].map(w=><g><path d={`M40 ${y(w)}H472`} class={w===3?'target':'rule'}/><text x="20" y={y(w)+5}>{w}</text></g>)}
+    {Array.from({length:13},(_,i)=>i).map(i=><g><path class="rule" d={`M${x(i)} 20V224`}/>{i%2===0 && <text x={x(i)} y="249">{i}</text>}</g>)}
+    <polyline id="curve" points={points(initial)}/>
+    <g id="dots">{initial.map((v,i)=><circle cx={x(i)} cy={y(v)} r="4.2"/>)}</g>
+  </svg>
+  <div class="legend"><span>● Weight</span><span>┄ Target = 3</span></div>
+  <label for="rate">Learning rate <output id="value" for="rate" aria-live="off">0.30</output></label>
+  <input id="rate" type="range" min="1" max="41" value="30" aria-valuetext="0.30"/>
+  <div class="controls"><button data-rate="10">0.10</button><button data-rate="20">0.20</button><button data-rate="40">0.40</button><button data-rate="41">0.41</button><button data-rate="30">Reset</button></div>
+  <div class="readout" aria-live="polite" id="readout">{summary(30,initial)}</div>
+  <details><summary>Weights by step</summary><ol start="0" id="steps">{initial.map(w=><li>{w.toFixed(6)}</li>)}</ol></details>
+  <noscript>Static plot at 0.30. Enable JavaScript to adjust the rate.</noscript>
+</figure>
+<script>
+import {run,behavior,points,y,summary} from '../model.mjs';
+const rate = document.querySelector<HTMLInputElement>('#rate')!;
+function draw(){
+  const n=Number(rate.value), weights=run(n/100);
+  const label=(n/100).toFixed(2);
+  rate.setAttribute('aria-valuetext',label);
+  document.querySelector('#value')!.textContent=label;
+  document.querySelector('#behavior')!.textContent=behavior(n);
+  document.querySelector('#curve')!.setAttribute('points', points(weights));
+  document.querySelectorAll('#dots circle').forEach((dot,i)=>dot.setAttribute('cy',String(y(weights[i]))));
+  document.querySelector('#readout')!.textContent=summary(n,weights);
+  document.querySelectorAll('#steps li').forEach((li,i)=>li.textContent=weights[i].toFixed(6));
+}
+rate.addEventListener('input',draw);
+document.querySelectorAll<HTMLButtonElement>('button[data-rate]').forEach(b=>b.addEventListener('click',()=>{rate.value=b.dataset.rate!;draw()}));
+draw();
+</script>

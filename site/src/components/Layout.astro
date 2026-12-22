@@ -1,0 +1,16 @@
+---
+import '../style.css';
+const {title, description='An independent notebook by Jared Chu. Explore model training through interactive lessons and reproducible experiments.'}=Astro.props;
+const nav=[['Learn','learn'],['Experiments','experiments'],['Method','methodology'],['About','about']];
+---
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title} · Model Lab</title><meta name="description" content={description}/>
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/><link rel="icon" type="image/svg+xml" href="/mark.svg"/>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="/"><img src="/mark.svg" alt="" width="38" height="38"/>Model Lab</a>
+<nav>{nav.map(([label,path])=><a href={`/${path}/`} aria-current={Astro.url.pathname.startsWith('/'+path+'/')?'location':undefined}>{label}</a>)}</nav></header>
+<main id="main"><slot/></main>
+<footer><a href="https://github.com/jaredchu/model-lab">Source on GitHub ↗</a> <span>Independent research by <a href="https://jaredchu.com/">Jared Chu ↗</a></span></footer>
+</body></html>

@@ -1,0 +1,18 @@
+---
+import Layout from '../../components/Layout.astro';
+import {rows} from '../../../reference.mjs';
+const fmt=(n:number)=>n===0?'0':n.toPrecision(4);
+---
+<Layout title="001 · Learning rate and convergence"><article>
+<p class="tag">Experiment 001 · 22 Dec 2026</p><h1>When a bigger step makes things worse</h1>
+<p class="lead">The fastest of six rates reached the exact answer in one step. Twice that rate never got closer at all.</p>
+<h2>Question and prediction</h2><p>Can a larger learning rate always reduce the number of updates? The gradient predicts a boundary at 0.40: there the signed error flips instead of shrinking. We compared five alternatives to a 0.10 baseline.</p>
+<h2>Same start, same twelve updates</h2>
+<p>Start at weight zero. Train on (−2, −6), (−1, −3), (1, 3), (2, 6) with the full mean squared error gradient. Evaluate on (−4, −12) and (5, 15) without updating. One deterministic CPU calculation per rate, no random seed, validation split or tuning. No cloud compute.</p>
+<div class="scroll"><table><caption>After 12 steps · rounded for display</caption><thead><tr><th>Rate</th><th>Weight</th><th>Train MSE</th><th>Held-out MSE</th></tr></thead>
+<tbody>{rows.map(r=><tr><th scope="row">{r.rate.toFixed(2)}</th><td>{r.weights[12].toFixed(5)}</td><td>{fmt(r.train)}</td><td>{fmt(r.test)}</td></tr>)}</tbody></table></div>
+<p>At 0.20 the update cancels the entire error. At 0.40 the weight returns to zero every other step, so the final value alone hides the oscillation. At 0.41 each bounce grows by 5%. The equal final losses for 0.10 and 0.30 hide two different paths. <a href="/learn/gradient-descent/">Try both in the chart.</a></p>
+<h2>Reproduce it</h2><p>Save the <a href="/experiment.py" download>Python script</a> and run the command below with Python 3.11 or later. The lesson output comes first, followed by a JSON array. Compare the parsed numbers, not the text formatting, with the <a href="/results.json" download>full results (JSON)</a>, including all weights from step zero. No packages required.</p>
+<pre>python3 experiment.py</pre>
+<h2>What this cannot tell us</h2><p>Every example follows the same exact line. The held-out points check arithmetic on larger inputs, not robustness to noise. This threshold does not pick a learning rate for a neural network.</p>
+</article></Layout>

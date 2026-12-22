@@ -1,0 +1,14 @@
+---
+import Layout from '../components/Layout.astro';
+import Plot from '../components/Plot.astro';
+---
+<Layout title="Training models from first principles">
+  <div class="hero"><section>
+    <p class="tag">Jared Chu’s research notebook</p>
+    <h1>How does a<br/> model <em>learn?</em></h1>
+    <p class="lead">Start with one weight and four examples. Change the learning rate to see when the model gets closer to the answer, and when it jumps right past it.</p>
+    <a class="cta" href="/learn/gradient-descent/">Start the lesson <span>→</span></a>
+  </section><Plot/></div>
+  <div class="strip"><span class="tag">Experiment 001</span><div><h2><a href="/experiments/001-learning-rate/">When a bigger step makes things worse ↗</a></h2>
+  <p>At 0.40 the weight bounces between 0 and 6. At 0.41 it moves farther away on every step. What changed?</p></div></div>
+</Layout>

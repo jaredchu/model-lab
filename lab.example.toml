@@ -1,0 +1,13 @@
+# Copy to .lab.toml. All money fields are integer US cents.
+[budget]
+as_of = 2000-01-01  # replace with today's local date after reconciling both values
+credit = 0
+# spent = 0         # supply actual month-to-date spend, not a guess
+monthly_limit = 10000
+monthly_reserve = 1000
+credit_reserve = 500
+
+[fpt]
+org_id = ""
+workspace_id = ""
+# env_file = "/absolute/path/to/private/.env"  # or export FPTAI_PAT

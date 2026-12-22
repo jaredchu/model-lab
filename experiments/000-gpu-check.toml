@@ -1,0 +1,5 @@
+# Planning example only: one RTX, including setup and teardown time.
+flavor = "1x RTX PRO 6000"
+region = "hanoi-vn"
+minutes = 20
+max_cost = 100  # USD cents; compute only
