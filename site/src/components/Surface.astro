@@ -1,0 +1,33 @@
+---
+// A schematic surface, not experiment data. Draw strips back to front so near
+// ridges occlude the mesh behind them. No canvas, WebGL or animation runtime.
+const n = 44;
+function project(i:number, j:number) {
+  const u = i/n, v = j/n;
+  const hill = (a:number,b:number,r:number) => Math.exp(-((u-a)**2+(v-b)**2)/r);
+  const z = 167*hill(.32,.51,.035) + 111*hill(.77,.25,.041)
+          + 46*hill(.83,.92,.034) - 38*hill(.60,.65,.046);
+  const x = 300 + 272*(u-v);
+  const y = 116 + 120*(u+v) - z;
+  return `${x.toFixed(1)} ${y.toFixed(1)}`;
+}
+const rows = Array.from({length:n+1},(_,j)=>Array.from({length:n+1},(_,i)=>project(i,j)));
+const strips = rows.slice(1).map((row,j)=>({
+  fill:`M${rows[j].join('L')}L${[...row].reverse().join('L')}Z`,
+  grid: row.map((p,i)=>`M${rows[j][i]}L${p}`).join('')
+}));
+---
+<div class="surface" aria-hidden="true">
+  <svg viewBox="0 0 600 394" fill="none">
+    <defs><pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".9" fill="currentColor" opacity=".21"/></pattern></defs>
+    <path fill="url(#paper)" d="M8 8H592V376H8Z"/>
+    <path stroke="currentColor" d="M0 8H16M8 0V16M584 8H600M592 0V16M0 376H16M8 368V384M584 376H600M592 368V384"/>
+    <g stroke="currentColor" stroke-linejoin="round" stroke-width=".93">
+      {strips.map(({fill,grid}) => <><path d={fill} fill="var(--paper)"/><path d={grid}/></>)}
+    </g>
+    <g class="axes" fill="currentColor">
+      <text x="22" y="257">θ₁</text><text x="558" y="257">θ₂</text>
+    </g>
+  </svg>
+  <span>Illustration &nbsp; / &nbsp; Loss landscape</span>
+</div>

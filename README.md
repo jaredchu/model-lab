@@ -1,40 +1,96 @@
 # Model Lab
 
-[Interactive notebook](https://lab.jaredchu.com/) · [Learning path](learn/README.md) · [MIT](LICENSE)
+Learn how machine learning models train by working through the math and
+checking it in Python. If you can read a short Python function, you can
+change a **learning rate**, watch a model overshoot its target, and check
+backpropagation against PyTorch. The first two lessons need no GPU, account
+or third-party packages.
 
-Learn how models train by running small experiments and checking the math.
+[Try the interactive chart](https://lab.jaredchu.com/learn/gradient-descent/) · [Lessons](learn/README.md) · [How we check results](https://lab.jaredchu.com/methodology/)
 
-| Lesson | Exercise | Reproduce |
-| --- | --- | --- |
-| [01 · Gradient descent](https://lab.jaredchu.com/learn/gradient-descent/) | When does a larger step make training worse? | [One-weight model](learn/gradient.py) |
-| [02 · Backpropagation](learn/02-backpropagation.md) | When can two gradient paths cancel? | [Manual vs PyTorch](experiments/002-backprop.json) |
+## Run your first experiment
 
-Both lessons run locally with the standard library. PyTorch is optional for
-the independent autograd comparison. See [site setup](site/README.md) for
-the Astro notebook. The optional planner reads FPT AI Factory GPU prices. **It cannot provision resources,
-modify cloud infrastructure, pay bills or run jobs remotely.**
-
-## Start without an account
-
-From the checkout root on macOS or Linux, use Python 3.11+ (standard library
-only). The `./lab` launcher prefers an already installed interpreter via
-`uv` offline, otherwise `python3`. You can also use `python3 -m model_lab`.
-If your system Python is older, use `uv run --offline --no-project --python 3.12 python`
-with an installed 3.12 for the Python commands below.
+With Git and Python 3.11 or newer, run these commands in a terminal:
 
 ```sh
+git clone https://github.com/jaredchu/model-lab.git
+cd model-lab
 python3 learn/gradient.py
-python3 learn/backprop.py
+```
+
+The model predicts `y = w * x`. It starts at `w = 0` and learns from four
+synthetic pairs: `(-2, -6)`, `(-1, -3)`, `(1, 3)` and `(2, 6)`. At a learning
+rate of `0.1`, the last two lines should be:
+
+```text
+step 12   weight 2.999268   train MSE 0.00000134
+Held-out MSE: 0.00001100
+```
+
+Now change just the learning rate. From the repository root:
+
+```sh
+python3 -c 'from learn.gradient import fit; print([fit(0.4, i) for i in range(6)])'
+```
+
+```text
+[0.0, 6.0, 0.0, 6.0, 0.0, 6.0]
+```
+
+The weight jumps across the answer, `3`, without getting closer. The
+threshold depends on the data and loss function. It is not a recommended
+learning rate for neural networks.
+
+## Lessons and reproducible experiments
+
+| Lesson | Question | Evidence |
+| --- | --- | --- |
+| [01 · Gradient descent](learn/gradient.py) | When does a larger step make training worse? | [Six learning rates](https://lab.jaredchu.com/experiments/001-learning-rate/) · [Full trajectories](https://lab.jaredchu.com/results.json) |
+| [02 · Backpropagation](learn/02-backpropagation.md) | How can two nonzero gradients cancel? | [Hand gradients vs. PyTorch](https://lab.jaredchu.com/experiments/002-backprop/) · [Recorded CPU results](experiments/002-backprop.json) |
+
+Run `python3 learn/backprop.py` to compare the chain rule with central
+differences. [Lesson 02](learn/02-backpropagation.md) includes the optional
+PyTorch comparison, whose command requires [uv](https://docs.astral.sh/uv/getting-started/installation/)
+and downloads dependencies. The four constructed cases test derivatives, not model
+accuracy on real-world data.
+
+```sh
 python3 -m unittest discover -s tests -v
+```
+
+See the [Astro site setup](site/README.md) to build the interactive notebook
+and [project context](context.md) for the current scope and next experiment.
+
+## Help, maintenance and license
+
+[Jared Chu](https://jaredchu.com/) maintains [Model Lab](https://lab.jaredchu.com/)
+as an independent learning project. [Open a GitHub issue](https://github.com/jaredchu/model-lab/issues)
+for questions, incorrect results or broken examples. Include your Python
+version, command, expected result and sanitized output. Never post credentials
+or private data. Support is best effort.
+
+Code and documentation are [MIT licensed](LICENSE). The site uses a
+[Tabler Icons](https://tabler.io/icons) outline subset with the
+[original MIT notice](site/public/tabler.svg). See [About](https://lab.jaredchu.com/about/)
+for how AI assistants contributed.
+
+## Optional: live GPU pricing
+
+On macOS or Linux, the optional FPT AI Factory planner estimates GPU compute
+costs. It cannot provision infrastructure or spend funds. Try it offline first:
+
+```sh
 ./lab check experiments/000-gpu-check.toml
 ./lab --config lab.example.toml budget
 ```
 
-[Project context](context.md)
+The example budget is deliberately stale. `./lab` prefers a locally installed
+Python 3.11+ via `uv` offline and otherwise uses `python3`.
 
-## Optional: live GPU pricing
+<details>
+<summary>Live pricing setup, billing assumptions and exit codes</summary>
 
-Copy [lab.example.toml](lab.example.toml) to `.lab.toml` (ignored). Under
+For live stock and price information, copy [lab.example.toml](lab.example.toml) to `.lab.toml` (ignored). Under
 `[fpt]`, enter the organization and workspace UUIDs, not their display names.
 See [FPT's GPU VM guide](https://docs.fptcloud.com/docs/fpt-ai-factory/service-api-endpoint/gpu-vm/)
 for the identifiers. Do not copy browser cookies. Use a least-privilege PAT
@@ -58,7 +114,7 @@ is rejected rather than silently omitting it or using a fallback price.
 `check` only validates the four fields in the [compute spec](experiments/000-gpu-check.toml):
 exact catalog name and region, total minutes (1–60), and compute cap (1–300 US cents).
 
-### Interpreting the numbers
+**Interpreting the numbers**
 
 - All monetary input is integer USD cents. The planning ceiling is at most
   $100/month. Set `credit` and `spent` from the same manual reconciliation,
@@ -74,6 +130,8 @@ exact catalog name and region, total minutes (1–60), and compute cap (1–300 
 - `plan` exits 0 for a compute estimate within both limits, 2 for blocked
   estimates (also used for CLI usage errors), 1 for a data or service failure.
   It never reserves funds or authorizes a run.
+
+</details>
 
 ## Contributing experiments
 

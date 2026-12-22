@@ -1,16 +1,64 @@
 ---
 import '../style.css';
-const {title, description='An independent notebook by Jared Chu. Explore model training through interactive lessons and reproducible experiments.'}=Astro.props;
-const nav=[['Learn','learn'],['Experiments','experiments'],['Method','methodology'],['About','about']];
+interface Props { title: string; description: string; }
+const {title, description} = Astro.props;
+const nav = [['Learn','learn'], ['Experiments','experiments'], ['Method','methodology'], ['About','about']];
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const repo = 'https://github.com/jaredchu/model-lab';
 ---
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>{title} · Model Lab</title><meta name="description" content={description}/>
-<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/><link rel="icon" type="image/svg+xml" href="/mark.svg"/>
-</head><body>
-<a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="/"><img src="/mark.svg" alt="" width="38" height="38"/>Model Lab</a>
-<nav>{nav.map(([label,path])=><a href={`/${path}/`} aria-current={Astro.url.pathname.startsWith('/'+path+'/')?'location':undefined}>{label}</a>)}</nav></header>
-<main id="main"><slot/></main>
-<footer><a href="https://github.com/jaredchu/model-lab">Source on GitHub ↗</a> <span>Independent research by <a href="https://jaredchu.com/">Jared Chu ↗</a></span></footer>
-</body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>{title} · Model Lab</title>
+    <meta name="description" content={description}/>
+    <meta name="author" content="Jared Chu"/>
+    <link rel="canonical" href={canonical}/>
+    <meta property="og:site_name" content="Model Lab"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:url" content={canonical.href}/>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('lab-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch { /* The switch still works for this page with storage disabled. */ }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt=""/>Model Lab</a>
+      <nav aria-label="Main">
+        {nav.map(([label,slug])=><a href={`/${slug}/`} aria-current={path.startsWith('/'+slug+'/')?'location':undefined}>{label}</a>)}
+      </nav>
+      <div class="tools">
+        <a href={repo}>GitHub <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-up-right"/></svg></a>
+        <button id="theme" aria-label="Dark mode" title="Toggle dark mode" hidden>
+          <svg class="icon moon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#moon"/></svg>
+          <svg class="icon sun" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#sun"/></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main"><slot/></main>
+    <footer>
+      <span><img src="/mark.svg" width="22" height="22" alt=""/>Model Lab <svg class="icon slash" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#slash"/></svg> <a href="https://jaredchu.com/">Jared Chu <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-up-right"/></svg></a></span>
+      <a href={repo}>Source on GitHub <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-up-right"/></svg></a>
+    </footer>
+    <script>
+      const theme = document.querySelector<HTMLButtonElement>('#theme')!;
+      const root = document.documentElement;
+      const sync = () => theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      sync();
+      theme.hidden = false;
+      theme.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        sync();
+        try { localStorage.setItem('lab-theme',root.dataset.theme); } catch { /* optional */ }
+      });
+    </script>
+  </body>
+</html>

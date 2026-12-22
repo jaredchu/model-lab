@@ -18,6 +18,23 @@ Cloudflare Pages deployment. A Git push does not deploy it.
   returned HTTP 405 during exploration. Estimates exclude storage and extras;
   balances are manual. No resource-changing API calls are implemented.
 
+## Notebook design — 2026-12-22
+
+[First release](https://github.com/jaredchu/model-lab/commit/5ca1c4b1916897f8e16d674e1dcab0cf1f4f6ab0)
+shipped two lessons and two experiments. The nine-page site was verified
+separately. The owner requested a monochrome technical design and a new mark.
+Keep the [home illustration](site/src/components/Surface.astro) schematic;
+the [interactive chart](site/src/components/Plot.astro) uses the checked model.
+
+## Discovery and maintenance
+
+The [README](README.md) covers the first run, synthetic data, limitations and
+support. The [GitHub project](https://github.com/jaredchu/model-lab) and the
+[site sitemap](https://lab.jaredchu.com/sitemap.xml) are separate discovery
+surfaces. Following the [NavSEO checklist](https://navseo.com/learn/off-page-seo/github-repositories-as-authority-assets/),
+test the documented commands from a clean clone and verify topic and README
+search separately. Neither proves Google indexing or citations.
+
 ## Next
 
 1. Fit a nonlinear curve and compare with a linear baseline on held-out inputs.

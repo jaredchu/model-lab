@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 48 48" fill="white">
+  <title>Model Lab</title>
+  <rect x="-4" y="-4" width="48" height="48" rx="6" fill="#101010"/>
+  <path id="fold" d="M1 9 10.5 3 20 9 29.5 3 39 9v7l-9.5-6-9.5 6-9.5-6L1 16Z"/>
+  <use href="#fold" y="10"/>
+  <use href="#fold" y="20"/>
+</svg>

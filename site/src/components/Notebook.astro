@@ -1,0 +1,19 @@
+---
+const {kind} = Astro.props;
+const lessons = kind === 'learn';
+const entries = lessons ? [
+  ['01','Gradient descent','gradient-descent','Work out a single update. Change the learning rate and see when training stops converging.'],
+  ['02','Backpropagation','backpropagation','Trace a shared weight along two paths and find out why their gradients can cancel.'],
+] : [
+  ['002','Hand gradients vs. PyTorch','002-backprop','Compare the chain rule, central differences and automatic differentiation on four inputs.'],
+  ['001','Learning rate and convergence','001-learning-rate','Compare six runs with the same starting point and twelve updates apiece.'],
+];
+---
+<ol class="entries">
+  {entries.map(([id,title,slug,description])=><li>
+    <a href={`/${kind}/${slug}/`}>
+      <span class="number">{id}</span><span class="entry"><strong>{title}</strong><span>{description}</span></span>
+      <svg class="icon arrow" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-right"/></svg>
+    </a>
+  </li>)}
+</ol>

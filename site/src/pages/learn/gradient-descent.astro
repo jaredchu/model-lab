@@ -2,7 +2,8 @@
 import Layout from '../../components/Layout.astro';
 import Plot from '../../components/Plot.astro';
 ---
-<Layout title="Gradient descent"><article>
+<Layout title="Gradient descent: interactive learning rate demo"
+  description="Change the learning rate and watch twelve gradient descent steps. Calculate the first update and find when a one-weight model stops converging."><article>
 <p class="tag">Lesson 01 / Training</p><h1>One weight, one step</h1>
 <p class="lead">A model predicts <i>y = w × x</i>. Its only adjustable number is the weight <i>w</i>. It starts at zero. What should the first update be?</p>
 <table><tbody><tr><th scope="row">Input x</th><td>−2</td><td>−1</td><td>1</td><td>2</td></tr><tr><th scope="row">Target y</th><td>−6</td><td>−3</td><td>3</td><td>6</td></tr></tbody></table>
@@ -16,4 +17,4 @@ import Plot from '../../components/Plot.astro';
 <h2>Make a prediction</h2><p>Try 0.10 and 0.30. Then try 0.40. Is the height of each bounce shrinking?</p>
 <Plot/>
 <h2>Find the boundary</h2><p>For these four points the average gradient simplifies to <i>5(w − 3)</i>. Each step multiplies the signed distance from 3 by <i>1 − 5 × rate</i>. The distance shrinks only if the multiplier’s magnitude is below one. That gives <strong>0 &lt; rate &lt; 0.40</strong>. Different data can change this interval.</p>
-<a class="cta" href="/experiments/001-learning-rate/">Compare the six runs →</a></article></Layout>
+<a class="cta" href="/experiments/001-learning-rate/">Compare the six runs <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-right"/></svg></a></article></Layout>
