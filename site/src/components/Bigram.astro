@@ -1,0 +1,78 @@
+<noscript><p>The predictor needs JavaScript. After either <code>hell</code> or <code>bell</code>, the count model gives <code>l</code> 23.48% and <code>e</code> and <code>o</code> 12.72% each.</p></noscript>
+<section class="predictor" hidden aria-label="Next character predictor">
+  <div class="choices">
+    <label>Prefix<input id="prefix" value="hell" maxlength="60" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="hint"/></label>
+    <label>Model<select id="model"><option>Counts</option><option>Neural</option><option>Unigram</option></select></label>
+  </div>
+  <div id="hint">Use lowercase a–z, spaces and periods. Up to 60 characters.</div>
+  <div class="choices"><button id="draw">Sample one</button><button id="reset-text">Reset</button></div>
+  <div role="status" id="status"></div>
+  <div class="bars" role="group" aria-label="Top six probabilities"></div>
+  <details><summary>All 28 predictions and training counts</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Next character distribution"><table>
+      <thead><tr><th>Next</th><th>Count</th><th>Probability</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </details>
+</section>
+<script>
+  import {predict,sample} from '../bigram.mjs';
+  const widget = document.querySelector<HTMLElement>('.predictor')!;
+  const prefix = widget.querySelector<HTMLInputElement>('#prefix')!;
+  const model = widget.querySelector<HTMLSelectElement>('#model')!;
+  const draw = widget.querySelector<HTMLButtonElement>('#draw')!;
+  const status = widget.querySelector('#status')!;
+  const bars = widget.querySelector('.bars')!;
+  const body = widget.querySelector('tbody')!;
+  const label = (s:string)=>s===' '?'space':s;
+  function render(added='') {
+    const row = predict(prefix.value,model.value);
+    const full = prefix.value.length>=prefix.maxLength;
+    if (full && document.activeElement===draw) prefix.focus();
+    draw.disabled = !row.length || full;
+    prefix.setAttribute('aria-invalid',String(!row.length));
+    bars.replaceChildren(); body.replaceChildren();
+    if(!row.length){
+      status.textContent='Enter at least one character using only a–z, spaces and periods.';
+      return;
+    }
+    const context = model.value==='Unigram'?'No context':`Context: ${label(prefix.value.slice(-1))}`;
+    status.textContent=(added?`Added ${label(added)}. `:'') + `${context} · ${row.reduce((n,r)=>n+r.count,0)} training pairs` + (full?' · Limit reached. Edit or reset.':'');
+    row.forEach(({token,count,probability},i)=>{
+      const tr=body.insertRow();
+      const heading=document.createElement('th');
+      heading.scope='row'; heading.textContent=label(token); tr.append(heading);
+      for(const cell of [String(count),(100*probability).toFixed(5)+'%']) tr.insertCell().textContent=cell;
+      if(i>=6) return;
+      const line=document.createElement('div');
+      const name=document.createElement('span'); name.textContent=label(token);
+      const track=document.createElement('span');
+      const fill=document.createElement('span'); fill.style.width=`${100*probability}%`; track.append(fill);
+      line.append(name,track,(100*probability).toFixed(2)+'%'); bars.append(line);
+    });
+  }
+  prefix.addEventListener('input',()=>render());
+  model.addEventListener('change',()=>render());
+  draw.addEventListener('click',()=>{
+    const next=sample(predict(prefix.value,model.value),Math.random());
+    prefix.value+=next; prefix.scrollLeft=prefix.scrollWidth; render(next);
+  });
+  widget.querySelector('#reset-text')!.addEventListener('click',()=>{
+    prefix.value='hell'; model.value='Counts'; render(); prefix.focus();
+  });
+  widget.hidden=false; render();
+</script>
+<style>
+  .predictor{border-block:1px solid var(--ink);padding:1.3rem 0;margin:1.8rem 0;font: .9rem/1.6 var(--mono)}
+  .choices{display:flex;flex-wrap:wrap;align-items:end;gap:.7rem}
+  label{flex:1 1 9rem;min-width:0}label:first-child{flex-grow:2}
+  input,select,button{display:block;background:var(--paper);color:var(--ink);border:1px solid var(--muted);font:1rem var(--mono);padding:.6rem;min-height:44px}
+  input,select{width:100%;cursor:auto;box-sizing:border-box;margin-top:.3rem}
+  #hint{color:var(--muted);margin:.5rem 0 1rem}#status{margin:1.25rem 0 .6rem}
+  #draw{background:var(--ink);color:var(--paper)}button:disabled{opacity:.6;cursor:default}
+  .bars :global(div){display:grid;grid-template-columns:3.6rem 1fr 4.6rem;text-align:right;align-items:center;gap:.55rem;margin:.45rem 0}
+  .bars :global(span:first-child){text-align:left}
+  .bars :global(div>span:nth-child(2)){background:var(--grid)}
+  .bars :global(span>span){display:block;background:var(--ink);height:.75rem}
+  details{margin-top:1rem}table{margin-top:1rem}
+</style>

@@ -1,0 +1,40 @@
+---
+import Layout from '../../components/Layout.astro';
+import Byline from '../../components/Byline.astro';
+import Citation from '../../components/Citation.astro';
+import {pageFor} from '../../notebook.mjs';
+import {alpha,fit,scores,unseen_events} from '../../../../experiments/004-bigrams.json';
+const page=pageFor(Astro.url.pathname);
+const {Counts, Unigram}=scores;
+const cost=(n:number)=>n.toFixed(6);
+---
+<Layout title="Count vs. neural character bigrams on unseen text"
+  description="Compare unigram and bigram perplexity on six held-out sentences. Check whether a single softmax layer learns the smoothed count distribution."><article>
+<p class="tag">{page.series}</p><h1>How much does one character tell us?</h1>
+<Byline/>
+<p class="lead">On {Counts.test.pairs} held-out pairs, knowing the previous character reduced average surprise by {(Unigram.test.bits-Counts.test.bits).toFixed(3)} bits per target. A neural layer learned nearly the same probabilities as the count table.</p>
+<h2>Two questions, two checks</h2>
+<p>First, does a count bigram beat a context-free unigram on pooled held-out cross-entropy? Second, can a neural bigram match smoothed counts within 0.00001 absolute probability on every cell after {fit.steps} updates? We fixed both checks before fitting.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Scores on training and held-out text"><table>
+<caption>Bits per predicted character and held-out perplexity · lower is better</caption>
+<thead><tr><th>Model</th><th>Train bits</th><th>Test bits</th><th>Test perplexity</th></tr></thead>
+<tbody>{Object.entries(scores).map(([name,s])=><tr><th scope="row">{name}</th><td>{cost(s.train.bits)}</td><td>{cost(s.test.bits)}</td><td>{cost(s.test.perplexity)}</td></tr>)}</tbody></table></div>
+<p>Unigram pools all training targets. Counts looks up a distribution by the preceding character. Neural uses the same input and learns 784 logits by gradient descent. <a href="/learn/bigrams/">Try their predictions side by side.</a></p>
+<h2>What did the layer learn?</h2>
+<p>The largest probability difference across all 784 cells was {fit.max_gap.toExponential(4)}. The two bigrams solve the same problem. The small test-score difference doesn’t establish a neural advantage.</p>
+<p>For a pair seen <i>n</i> times, add {alpha} to the count. The count model normalizes each row. The neural objective weights each negative log probability by that same augmented count, then divides the sum by the total weight. For each row the minimizing distribution is the normalized augmented counts. Our finite training run approximates it.</p>
+<h2>Text and split</h2>
+<p>We wrote 24 training sentences and six separate test sentences about a lakeside town. They share words and style. Spaces, lowercase English letters and a period form a fixed alphabet. There are {Counts.train.pairs} training targets. We never join sentences or score a first character. A period can be a target but never precedes another character in these examples.</p>
+<p>For each test pair, we supply the actual preceding character and score the actual next character. We average −log₂(<i>p</i>) over all targets, not over sentences. Perplexity is 2 raised to that average. Unigram adds {alpha} per symbol to pooled counts. The bigrams add {alpha} per cell, so the total smoothing weight differs between models.</p>
+<p>Of the {Counts.test.pairs} test events, {unseen_events} were pairs with zero training occurrences. Without smoothing, even one such event would make the raw count model’s test loss infinite.</p>
+<h2>Reproduce the comparison</h2>
+<p>Run <code>python3 learn/bigrams.py</code> from the repository root for both count baselines and a seeded sample. For the complete report, use <a href="https://docs.astral.sh/uv/">uv</a> (may download dependencies):</p>
+<pre>{`uv run --no-project --python 3.12 \\
+  --with torch==2.16.0 --with numpy==2.5.5 \\
+  python learn/bigrams.py --torch --json`}</pre>
+<p>Apple M4 CPU, one thread, Python 3.12, PyTorch {fit.torch}, float64. Zero logits, full-batch Adam, learning rate {fit.rate}, other defaults. Training uses natural logs. No random initialization, shuffling or tuning on test data. Only the text sample uses randomness. Cloud compute: $0.</p>
+{page.draft ? <p>Local draft: the sentences and code are in <code>learn/bigrams.py</code>. Compare with <code>experiments/004-bigrams.json</code>.</p> : <p><a href={page.source+'learn/bigrams.py'}>Code and full text split</a> · <a href={page.source+'experiments/004-bigrams.json'}>Recorded counts, probabilities and scores</a></p>}
+<h2>Limitations</h2>
+<p>Six short sentences in one style are not representative of English. Adjacent pairs overlap, so 187 predictions are not 187 independent texts. We report this split only. We did not test other tokenizers, longer contexts or general language understanding.</p>
+{!page.draft && <Citation/>}
+</article></Layout>

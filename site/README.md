@@ -42,3 +42,9 @@ the release check `python3 -I check_site.py --check-sources` rejects them.
 For new entries, commit the reviewed evidence first. Then set the revision
 and actual publication and modification dates in `src/notebook.mjs` and
 rerun the release check.
+
+For Lesson 04, [run the count and neural models](../learn/04-bigrams.md)
+with `--torch --json` and compare [Experiment 004](../experiments/004-bigrams.json).
+The predictor recomputes smoothed counts from that file and reads the fitted
+probabilities directly. Browser samples are random; they need not match the
+seeded Python sample. Test `hell`, `bell`, `help`, a space and invalid text.

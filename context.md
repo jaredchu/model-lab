@@ -47,8 +47,19 @@ two affine layers without activation matched the single line; ReLU and Tanh
 reduced midpoint MSE in all five seeds. Synthetic interpolation only. The
 interactive chart replays seed 0, not a median curve. [Source revision 73bba13](https://github.com/jaredchu/model-lab/tree/73bba1388456c25dc7c73c032ee0f73273a4df16).
 
+## Lesson 04 and Experiment 004 — 2026-12-22
+
+[Character bigrams](learn/04-bigrams.md) and [measured table](experiments/004-bigrams.json):
+on six withheld synthetic sentences, one character of context lowered perplexity
+from 18.36 to 11.69. The neural layer approximated the same smoothed distribution
+(maximum absolute gap 6.59 × 10⁻⁶ or less). No claim about other corpora.
+[Try the predictor](https://lab.jaredchu.com/learn/bigrams/) and compare the
+[held-out results](https://lab.jaredchu.com/experiments/004-bigrams/).
+[Source revision b6d6bff](https://github.com/jaredchu/model-lab/tree/b6d6bff215e0713ff95f31198f946f801f93adf1).
+
 ## Next
 
-1. Fit a character bigram baseline and evaluate on a separate text split.
+1. Compare learned token embeddings against the full bigram table on CPU.
+   Keep the one-character context fixed. Use fresh sentences for evaluation.
 2. Before any paid pilot, separately verify operator approval, restricted network
    access, enforceable expiry, billing, durable storage and independent cleanup.

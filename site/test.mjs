@@ -51,3 +51,33 @@ test('chart readout uses the seed-zero midpoint MSE, not the median',()=>{
     assert.ok(caption(fits.grid,model,frame).endsWith(expected.toPrecision(4)));
   }
 });
+
+import data from '../experiments/004-bigrams.json' with {type:'json'};
+import {predict,sample} from './src/bigram.mjs';
+test('each predictor matches the recorded counts or fitted probabilities',()=>{
+  const {alphabet,counts,alpha,fit} = data;
+  for(const model of ['Unigram','Counts','Neural']) [...alphabet].forEach((c,i)=>{
+    const row=predict(c,model);
+    assert.equal(new Set(row.map(r=>r.token)).size,28);
+    let sum=0;
+    row.forEach(({token,probability},k)=>{
+      const j=alphabet.indexOf(token);
+      const n=counts[i].reduce((a,b)=>a+b,0);
+      const expected=model==='Neural'?fit.probabilities[i][j]:model==='Counts'?
+        (counts[i][j]+alpha)/(n+28*alpha):(counts.reduce((s,r)=>s+r[j],0)+alpha)/(747+28*alpha);
+      assert.ok(Math.abs(probability-expected)<1e-12);
+      if(k) assert.ok(row[k-1].probability>=probability);
+      assert.equal(sample(row,sum+probability/2), token);
+      sum+=probability;
+    });
+    assert.ok(Math.abs(sum-1)<1e-12);
+  });
+});
+test('only the last character matters for a bigram; a unigram ignores even that',()=>{
+  for(const model of ['Neural','Counts']) {
+    assert.deepEqual(predict('hell',model),predict('bell',model));
+    assert.notDeepEqual(predict('hell',model),predict('help',model));
+  }
+  assert.deepEqual(predict('l','Unigram'),predict('p','Unigram'));
+  for(const prefix of ['', 'X', '2abc', 'é']) assert.deepEqual(predict(prefix,'Counts'),[]);
+});
