@@ -1,0 +1,72 @@
+---
+import data from '../../../experiments/003-activations.json';
+import {px,py,points,caption} from '../fit.mjs';
+const {grid,models}=data;
+const model=models[1];
+const last=model.frames.length-1;
+const frame=model.frames[last];
+---
+<figure class="chart fits">
+  <figcaption><span class="tag">Prediction vs. input</span><span>Seed 0 · CPU</span></figcaption>
+  <svg viewBox="0 0 494 266" role="img" aria-labelledby="fit-title">
+    <title id="fit-title">{model.name} at epoch {frame.epoch} compared with the target parabola</title>
+    {[-.5,0,.5,1].map(t=><g><path class="rule" d={`M56 ${py(t)}H460`}/><text x="24" y={py(t)+5}>{t}</text></g>)}
+    {[-1,-.5,0,.5,1].map(t=><g><path class="rule" d={`M${px(t)} 18V230`}/><text x={px(t)} y="253">{t}</text></g>)}
+    <polyline id="fit-line" points={points(grid,frame.prediction)}/>
+    <polyline class="target" fill="none" points={points(grid,grid.map(x=>x*x))}/>
+    {grid.map((x,i)=>i%2===0 && <circle cx={px(x)} cy={py(x*x)} r="3.4"/>)}
+  </svg>
+  <div class="legend"><span>Prediction</span><span>Target x²</span></div>
+  <div class="controls" role="group" aria-label="Choose a model" hidden>
+    {models.map((m,i)=><button data-model={i} aria-pressed={m===model?'true':'false'}>{m.name}</button>)}
+  </div>
+  <div id="checkpoint" hidden>
+    <div class="parameter"><label for="epoch">Epoch</label><output id="epoch-value" for="epoch" aria-live="off">{frame.epoch}</output></div>
+    <input type="range" min="0" max={last} value={last} id="epoch" aria-valuetext={`${frame.epoch} epochs`}/>
+  </div>
+  <div id="fit-readout" class="readout" aria-live="polite">{caption(grid,model,frame)}</div>
+  <details>
+    <summary>Predictions at all 33 inputs</summary>
+    <div class="scroll" role="region" aria-label="Checkpoint predictions" tabindex="0">
+      <table><thead><tr><th>Split</th><th>x</th><th>x²</th><th>Prediction</th></tr></thead>
+        <tbody>{grid.map((x,i)=><tr><th scope="row">{i%2?'Test':'Train'}</th><td>{x}</td><td>{x*x}</td><td data-fit>{frame.prediction[i].toFixed(6)}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+  <noscript>Static view: stacked linear layers after 1,000 epochs.</noscript>
+</figure>
+<script>
+  import data from '../../../experiments/003-activations.json';
+  const {grid,models}=data;
+  import {points,caption} from '../fit.mjs';
+  const root=document.querySelector<HTMLElement>('.fits')!;
+  const steps=root.querySelector<HTMLInputElement>('#epoch')!;
+  const buttons=root.querySelectorAll<HTMLButtonElement>('button[data-model]');
+  const cells=root.querySelectorAll('[data-fit]');
+  let selected=1;
+  function draw(){
+    const model=models[selected];
+    const frame=model.frames[Number(steps.value)];
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+    steps.setAttribute('aria-valuetext',`Epoch ${frame.epoch}`);
+    root.querySelector('#epoch-value')!.textContent=String(frame.epoch);
+    root.querySelector('#fit-title')!.textContent=`${model.name} at epoch ${frame.epoch} compared with the target parabola`;
+    root.querySelector('#fit-line')!.setAttribute('points',points(grid,frame.prediction));
+    root.querySelector('#fit-readout')!.textContent=caption(grid,model,frame);
+    cells.forEach((cell,i)=>cell.textContent=frame.prediction[i].toFixed(6));
+  }
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{selected=i;draw()}));
+  steps.addEventListener('input',draw);
+  draw();
+  root.querySelector<HTMLElement>('.controls')!.hidden=false;
+  root.querySelector<HTMLElement>('#checkpoint')!.hidden=false;
+</script>
+<style>
+  #fit-line {fill:none;stroke:var(--ink);stroke-width:2.8}
+  .fits circle {fill:var(--paper);stroke:var(--muted);stroke-width:1.6}
+  .fits .controls {margin-top:1rem}
+  .fits .controls[hidden] {display:none}
+  .fits .controls button {flex:1;margin:0;min-width:5rem}
+  #epoch {width:100%;height:38px;margin:0}
+  .fits td {font-variant-numeric:tabular-nums}
+</style>

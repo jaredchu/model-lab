@@ -2,12 +2,13 @@
 import Layout from '../components/Layout.astro';
 ---
 <Layout title="How to reproduce and evaluate the experiments"
-  description="Check inputs, baselines, code and limitations for the Model Lab experiments. Learn how the interactive chart is tested against Python."><article><p class="tag">Methodology</p><h1>How to check a result</h1>
+  description="Check inputs, baselines, code and limitations for the Model Lab experiments. Learn how we check interactive charts against Python."><article><p class="tag">Methodology</p><h1>How to check a result</h1>
 <p class="lead">Start with the simplest comparison that can answer the question. Keep the failed runs visible.</p>
 <h2>Before training</h2><p>Write down the prediction, the baseline, the variable that changes and what counts as improvement. Separate examples by underlying scenario, not by paraphrase. Mark demonstrations that use synthetic inputs.</p>
 <h2>During an experiment</h2><p>Record the code, data source, model version, hardware, settings and random seeds where applicable. Distinguish estimated cost from actual spend. Report local calculations separately from paid GPU time.</p>
 <h2>When reading results</h2><p>Check the trajectory as well as the final metric. Look for regressions on unrelated tasks. A deterministic exercise can verify a mathematical prediction, but claims about unseen tasks need independent examples and a description of uncertainty.</p>
 <p>For <a href="/experiments/001-learning-rate/">Experiment 001</a>, the table comes from Python and the chart uses a separate JavaScript implementation in the browser. Before publication a Node test compares that implementation with Python, checking all 78 weights at a tolerance of 10⁻¹².</p>
 <p>In <a href="/experiments/002-backprop/">Experiment 002</a>, the hand calculation, numerical estimate and PyTorch use the same four inputs. Check the two partial derivatives separately. Agreement on these cases does not prove correctness on all inputs.</p>
+<p>For <a href="/experiments/003-activations/">Experiment 003</a>, the chart replays recorded predictions from seed 0. Check the straight lines against the analytic training fit, 3/8. Recompute the midpoint error on the 16 held-out inputs, then compare the final medians across all five seeds.</p>
 <p>To document a new comparison, use the <a href="https://github.com/jaredchu/model-lab/blob/main/experiments/template.md">experiment template</a>. It separates the prediction, inputs, measured results and limits.</p>
 </article></Layout>

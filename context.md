@@ -40,8 +40,15 @@ visible research summaries and source revisions to article metadata and
 social previews. Keep the linked author, dates and limitations accurate per
 [NavSEO’s citation guidance](https://navseo.com/learn/ai-citation-seo/original-research-as-citation-assets/).
 
+## Lesson 03 and Experiment 003 — 2026-12-22
+
+[Activation exercise](learn/03-neural-networks.md) and [CPU results](experiments/003-activations.json):
+two affine layers without activation matched the single line; ReLU and Tanh
+reduced midpoint MSE in all five seeds. Synthetic interpolation only. The
+interactive chart replays seed 0, not a median curve. [Source revision 73bba13](https://github.com/jaredchu/model-lab/tree/73bba1388456c25dc7c73c032ee0f73273a4df16).
+
 ## Next
 
-1. Fit a nonlinear curve and compare with a linear baseline on held-out inputs.
+1. Fit a character bigram baseline and evaluate on a separate text split.
 2. Before any paid pilot, separately verify operator approval, restricted network
    access, enforceable expiry, billing, durable storage and independent cleanup.

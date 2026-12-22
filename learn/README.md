@@ -23,9 +23,12 @@ mechanics, not evidence of language-model generalization.
 
 Compute the two paths through a shared weight, then check them against PyTorch.
 
+## [03 — Neural networks](03-neural-networks.md)
+
+Fit a parabola with four models. Explain why 49 parameters can still draw only a line.
+
 ## Roadmap (proposed, not implemented)
 
-- Fit a nonlinear curve with a small network and a linear baseline.
 - Fit a character bigram model, evaluate unseen text and check the split for leakage.
 - Implement causal attention and train a tiny transformer locally.
 - Compare a fixed prompt, examples, deterministic validation and LoRA on unseen

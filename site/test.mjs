@@ -25,3 +25,29 @@ test('every slider trajectory fits with clearance for markers and labels',()=>{
   assert.match(summary(30,run(.3)),/1.34e-6/);
   assert.match(summary(40,run(.4)),/Oscillating/);
 });
+
+import fits from '../experiments/003-activations.json' with {type:'json'};
+import {px,py,points,error,caption} from './src/fit.mjs';
+test('all measured checkpoints fit the fixed chart axes',()=>{
+  assert.deepEqual(fits.models.map(m=>m.name),['Linear','Stacked','ReLU','Tanh']);
+  assert.equal(fits.frame_seed,0);
+  for(const model of fits.models){
+    assert.deepEqual(model.frames.map(f=>f.epoch),[0,1,5,10,25,50,100,200,500,1000]);
+    for(const {prediction} of model.frames){
+      assert.equal(prediction.length,33);
+      assert.equal(points(fits.grid,prediction).split(' ').length,33);
+      prediction.forEach((p,i)=>{
+        assert.ok(px(fits.grid[i])>=56 && px(fits.grid[i])<=460);
+        assert.ok(py(p)>=18 && py(p)<=230);
+      });
+    }
+  }
+});
+test('chart readout uses the seed-zero midpoint MSE, not the median',()=>{
+  for(const model of fits.models){
+    const frame=model.frames.at(-1);
+    const expected=model.scores[0].held_out;
+    assert.ok(Math.abs(error(fits.grid,frame.prediction)-expected)<1e-14);
+    assert.ok(caption(fits.grid,model,frame).endsWith(expected.toPrecision(4)));
+  }
+});

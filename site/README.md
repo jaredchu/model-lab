@@ -29,7 +29,16 @@ Sharp (generic sans and monospace); check wrapping after changing titles.
 compare the sitemap, canonicals, JSON-LD, dates, links and preview images.
 They are consistency checks, not schema certification or proof of indexing.
 Before deploying from a Git checkout with the cited commits available, run
-`python3 -I check_site.py --check-sources` from `site/` after building. This
-compares the linked source files to the cited revisions byte for byte.
+`npm run release:check` from `site/`. The release check builds the site and
+compares the linked source files to the cited revisions byte for byte. Do not
+deploy `dist/` from a preview build: drafts appear in its indexes and sitemap.
 After publishing, verify the actual responses separately from Search Console
 coverage, field performance data and any observed citations.
+
+For Lesson 03, [rerun all 20 CPU fits](../learn/03-neural-networks.md)
+and compare the JSON with [Experiment 003](../experiments/003-activations.json).
+The chart replays seed 0 from those results. Draft pages are marked `noindex`;
+the release check `python3 -I check_site.py --check-sources` rejects them.
+For new entries, commit the reviewed evidence first. Then set the revision
+and actual publication and modification dates in `src/notebook.mjs` and
+rerun the release check.

@@ -1,0 +1,44 @@
+---
+import Layout from '../../components/Layout.astro';
+import Byline from '../../components/Byline.astro';
+import Citation from '../../components/Citation.astro';
+import {pageFor} from '../../notebook.mjs';
+import {models} from '../../../../experiments/003-activations.json';
+const page=pageFor(Astro.url.pathname);
+const fmt=(n:number)=>n.toPrecision(5);
+const [linear,stacked,relu,tanh]=models;
+---
+<Layout title="Linear layers vs. ReLU and Tanh on a parabola"
+  description="Compare 20 CPU runs on a fixed quadratic interpolation task. Inspect each seed, the analytic straight-line baseline and the held-out errors."><article>
+<p class="tag">{page.series}</p><h1>What changes when we add an activation?</h1>
+<Byline/>
+<p class="lead">On this quadratic task, the two straight-line models tied at {fmt(linear.median_held_out)} median held-out MSE. ReLU reached {fmt(relu.median_held_out)} and Tanh {fmt(tanh.median_held_out)}. Lower is better.</p>
+<h2>Question and prediction</h2>
+<p>Can two layers fit a curve that one layer cannot? We predicted that each nonlinear model would beat both straight-line models on median midpoint MSE after 1,000 updates. We fixed the endpoint and five seeds before training.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Median model errors"><table>
+<caption>Median MSE over five seeds · epoch 1,000</caption>
+<thead><tr><th>Model</th><th>Parameters</th><th>Train</th><th>Held out</th></tr></thead>
+<tbody>{models.map(m=><tr><th scope="row">{m.name}</th><td>{m.parameters}</td><td>{fmt(m.median_train)}</td><td>{fmt(m.median_held_out)}</td></tr>)}</tbody></table></div>
+<p>Linear has one weight and one bias. Stacked has 16 hidden units, with 16 input weights, 16 hidden biases, 16 output weights and one output bias. ReLU and Tanh change only the hidden activation. All three 49-parameter models start with identical weights and biases within each seed.</p>
+<p>Why is the line’s held-out error lower than its training error? The 17 training inputs include both endpoints, where the flat line misses by 0.625. The 16 midpoints stop at ±0.9375. The two sets give different weight to the ends of the curve.</p>
+<h2>What did the extra parameters buy?</h2>
+<p>Without an activation, the extra parameters didn’t reduce the final error. Both lines matched the least-squares solution fitted on training inputs: a constant 3/8. Its midpoint MSE is {fmt(stacked.median_held_out)}. <a href="/learn/neural-networks/">Replay seed 0 and derive the line.</a></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Individual runs"><table>
+<caption>Held-out MSE by initialization seed · epoch 1,000</caption>
+<thead><tr><th>Seed</th>{models.map(m=><th>{m.name}</th>)}</tr></thead>
+<tbody>{linear.scores.map((s,i)=><tr><th scope="row">{s.seed}</th>{models.map(m=><td>{fmt(m.scores[i].held_out)}</td>)}</tr>)}</tbody></table></div>
+<p>Both nonlinear models beat both lines in every run. Tanh had the lowest median here. We chose seed 0 for the chart before training. Its Tanh error of {fmt(tanh.scores[0].held_out)} was the lowest of all five seeds, while its ReLU error was the median.</p>
+<h2>Protocol</h2>
+<p>Generate <i>y = x²</i> at 17 evenly spaced inputs from −1 to 1, including both ends. Hold out the 16 halfway points. Only the training points contribute gradients. No noise, validation set, early stopping or tuning on held-out cases.</p>
+<p>Seeds 0–4, PyTorch default linear initialization, float64, full-batch Adam with learning rate 0.01 and default remaining settings. One CPU thread on Apple M4, Python 3.12, PyTorch 2.16.0. Cloud compute: $0.</p>
+<h2>Reproduce the runs</h2>
+<p>From the repository root with <a href="https://docs.astral.sh/uv/">uv</a> installed, run the command below. It can download dependencies and prints JSON. Compare the scores and checkpoint predictions numerically across platforms.</p>
+<pre>{`uv run --no-project --python 3.12 \\
+  --with torch==2.16.0 --with numpy==2.5.5 \\
+  python learn/activations.py`}</pre>
+<p><a href={page.source+'learn/activations.py'}>Training code</a> · <a href={page.source+'experiments/003-activations.json'}>All final scores and seed-0 checkpoints</a></p>
+<p>The JSON records predictions only for seed 0. To recompute the other seeds’ errors, rerun the script.</p>
+<h2>What this does not show</h2>
+<p>These are unseen inputs inside a familiar interval, not extrapolation, noisy data or new tasks. Seeds vary initialization, not the dataset. The same optimizer settings need not suit each activation equally. This does not establish a general ranking or a need for neural networks: linear regression on the engineered feature x² could fit this rule exactly.</p>
+<Citation/>
+</article></Layout>

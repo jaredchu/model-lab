@@ -3,7 +3,10 @@ export const author = 'Jared Chu';
 export const repo = 'https://github.com/jaredchu/model-lab';
 const revision = '5ca1c4b1916897f8e16d674e1dcab0cf1f4f6ab0';
 const first = {published:'2026-12-22', modified:'2026-12-22', revision};
+const activations = {published:'2026-12-22', modified:'2026-12-22', revision:'73bba1388456c25dc7c73c032ee0f73273a4df16'};
 const summaries = {
+  'neural-networks': 'Try to bend a line with 49 parameters. Switch on an activation and replay the same training task.',
+  '003-activations': 'Compare linear layers, ReLU and Tanh on 16 unseen midpoints across five seeds.',
   'gradient-descent': 'Work out a single update. Change the learning rate and see when training stops converging.',
   'backpropagation': 'Trace a shared weight along two paths and find out why their gradients can cancel.',
   '002-backprop': 'Compare the chain rule, central differences and automatic differentiation on four inputs.',
@@ -14,9 +17,11 @@ const entries = [
   ['/learn/', 'Lessons', 'CollectionPage', 'Machine learning', 'lessons in Python'],
   ['/learn/gradient-descent/', 'Gradient descent', 'LearningResource', 'Gradient descent', 'One weight, one step', 'Lesson 01', first],
   ['/learn/backpropagation/', 'Backpropagation', 'LearningResource', 'Backpropagation', 'One weight, two paths', 'Lesson 02', first],
+  ['/learn/neural-networks/', 'Neural networks', 'LearningResource', 'Neural networks', 'Bending a line', 'Lesson 03', activations],
   ['/experiments/', 'Experiments', 'CollectionPage', 'Reproducible', 'experiments'],
   ['/experiments/001-learning-rate/', 'Learning rate and convergence', 'TechArticle', 'Six learning rates', 'Twelve steps', 'Experiment 001', first],
   ['/experiments/002-backprop/', 'Hand gradients vs. PyTorch', 'TechArticle', 'Hand gradients', 'vs. PyTorch', 'Experiment 002', first],
+  ['/experiments/003-activations/', 'Linear layers vs. ReLU and Tanh', 'TechArticle', 'Linear layers', 'vs. ReLU and Tanh', 'Experiment 003', activations],
   ['/methodology/', 'Method', 'WebPage', 'How to check', 'a result'],
   ['/about/', 'About', 'AboutPage', 'About Model Lab', 'Jared Chu'],
 ];
@@ -24,7 +29,7 @@ export const pages = entries.map(([path,label,type,line1,line2,series,record]) =
   path,label,type,line1,line2,series,
   slug:path.split('/').at(-2) || 'home',
   parent:path.split('/').length === 4 ? `/${path.split('/')[1]}/` : '/',
-  ...(series ? {...record,citationTitle:`${series}: ${label}`,source:`${repo}/blob/${record.revision}/`,summary:summaries[path.split('/').at(-2)]} : {}),
+  ...(series ? {...record,citationTitle:`${series}: ${label}`,source:record.draft ? undefined : `${repo}/blob/${record.revision}/`,summary:summaries[path.split('/').at(-2)]} : {}),
 }));
 
 export function membersOf(path) {
@@ -74,7 +79,7 @@ export function describe(site, path, title, description) {
       graph.push({...doc.mainEntity, '@type':page.type, headline:page.type === 'TechArticle' ? page.citationTitle : title, name:page.label, description,
         mainEntityOfPage:ref(doc['@id']), url:canonical, image:preview, author:by, publisher:by,
         datePublished:page.published,dateModified:page.modified, inLanguage:'en',
-        isBasedOn:repo+'/tree/'+page.revision, mentions:ref(code['@id'])});
+        isBasedOn:page.draft ? undefined : repo+'/tree/'+page.revision, mentions:ref(code['@id'])});
     }
   }
   return {page,canonical,preview,trail,schema:{'@context':'https://schema.org','@graph':graph}};

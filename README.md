@@ -47,6 +47,7 @@ learning rate for neural networks.
 | --- | --- | --- |
 | [01 · Gradient descent](learn/gradient.py) | When does a larger step make training worse? | [Six learning rates](https://lab.jaredchu.com/experiments/001-learning-rate/) · [Full trajectories](https://lab.jaredchu.com/results.json) |
 | [02 · Backpropagation](learn/02-backpropagation.md) | How can two nonzero gradients cancel? | [Hand gradients vs. PyTorch](https://lab.jaredchu.com/experiments/002-backprop/) · [Recorded CPU results](experiments/002-backprop.json) |
+| [03 · Neural networks](learn/03-neural-networks.md) | Can a hidden layer bend a line? | [Compare four CPU models](https://lab.jaredchu.com/experiments/003-activations/) · [Training code](learn/activations.py) · [Five-seed results](experiments/003-activations.json) |
 
 Run `python3 learn/backprop.py` to compare the chain rule with central
 differences. [Lesson 02](learn/02-backpropagation.md) includes the optional

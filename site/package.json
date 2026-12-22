@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node --test test.mjs && astro build && python3 -I check_site.py",
+    "release:check": "npm run build && python3 -I check_site.py --check-sources",
     "test": "node --test test.mjs"
   },
   "dependencies": {

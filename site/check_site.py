@@ -89,7 +89,14 @@ def check(file, url):
     parts = urlsplit(url).path.strip('/').split('/')
     article = len(parts) == 2 and parts[0] in ('learn', 'experiments')
     assert meta['og:type'] == ('article' if article else 'website')
-    if article:
+    if meta.get('robots') == 'noindex':
+        if '--check-sources' in sys.argv:
+            raise ValueError(f'Unpublished draft: {url}')
+        assert article and 'Local draft' in html and not doc.times
+        entry = nodes[page['mainEntity']['@id']]
+        assert not {'datePublished', 'dateModified', 'isBasedOn'}.intersection(entry)
+        print(f'Local preview only: {url}')
+    elif article:
         entry = nodes[page['mainEntity']['@id']]
         assert entry['author'] == page['author']
         assert 'rel="author" href="/about/">Jared Chu</a>' in html
