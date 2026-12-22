@@ -1,0 +1,318 @@
+{
+  "torch": "2.16.0",
+  "alphabet": " abcdefghijklmnopqrstuvwxyz.",
+  "steps": 400,
+  "rate": 0.08,
+  "alpha": 0.1,
+  "test_lines": [
+    "a robin hops along the fence.",
+    "two oars rest on the sand.",
+    "we hear the kettle whistle.",
+    "a grey cloud drifts past the sun.",
+    "fresh paint dries on the door.",
+    "the farmer carries a basket of plums.",
+    "a lantern swings in the breeze.",
+    "the last bus climbs the hill."
+  ],
+  "primary_width": 4,
+  "margin_bits": 0.25,
+  "full": {
+    "parameters": 784,
+    "train": {
+      "pairs": 747,
+      "bits": 3.011372274434861,
+      "perplexity": 8.063310479355938
+    },
+    "test": {
+      "pairs": 234,
+      "bits": 3.526971059978797,
+      "perplexity": 11.52720675614275
+    }
+  },
+  "embeddings": [
+    {
+      "width": 2,
+      "parameters": 112,
+      "runs": [
+        {
+          "seed": 0,
+          "train": {
+            "pairs": 747,
+            "bits": 3.683300305193896,
+            "perplexity": 12.846472007516917
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.85298534721274,
+            "perplexity": 14.449877400952397
+          },
+          "examples": [
+            {
+              "context": "l",
+              "target": "l",
+              "terms": [
+                -0.032983226910672445,
+                0.26277925935118285
+              ],
+              "denominator": 23.576321126192774,
+              "probability": 0.05337318387379478
+            },
+            {
+              "context": "l",
+              "target": "o",
+              "terms": [
+                0.22587797331204554,
+                0.05193725658930997
+              ],
+              "denominator": 23.576321126192774,
+              "probability": 0.05599865332325841
+            },
+            {
+              "context": "l",
+              "target": "e",
+              "terms": [
+                0.9316122299444918,
+                0.14943079334686518
+              ],
+              "denominator": 23.576321126192774,
+              "probability": 0.12503021599327904
+            },
+            {
+              "context": "p",
+              "target": "l",
+              "terms": [
+                -0.014145532569422574,
+                0.23511319955111676
+              ],
+              "denominator": 20.337904169473592,
+              "probability": 0.061328005633779076
+            },
+            {
+              "context": "p",
+              "target": "o",
+              "terms": [
+                0.09687239628960737,
+                0.04646917189267518
+              ],
+              "denominator": 20.337904169473592,
+              "probability": 0.05674743753091917
+            },
+            {
+              "context": "p",
+              "target": "e",
+              "terms": [
+                0.39954099022640266,
+                0.13369834446595588
+              ],
+              "denominator": 20.337904169473592,
+              "probability": 0.08380630708599808
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "train": {
+            "pairs": 747,
+            "bits": 3.6644406869857065,
+            "perplexity": 12.679629514885939
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.8671602840329613,
+            "perplexity": 14.592551796973781
+          }
+        },
+        {
+          "seed": 2,
+          "train": {
+            "pairs": 747,
+            "bits": 3.6644431227481884,
+            "perplexity": 12.679650922453757
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.8671401363723534,
+            "perplexity": 14.59234800911859
+          }
+        },
+        {
+          "seed": 3,
+          "train": {
+            "pairs": 747,
+            "bits": 3.66448354938487,
+            "perplexity": 12.680006231655293
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.867295441666639,
+            "perplexity": 14.593918951572325
+          }
+        },
+        {
+          "seed": 4,
+          "train": {
+            "pairs": 747,
+            "bits": 3.6551909222827526,
+            "perplexity": 12.598594778077564
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.9504887566409783,
+            "perplexity": 15.460217992796098
+          }
+        }
+      ],
+      "median_bits": 3.8671602840329613,
+      "median_perplexity": 14.592551796973781,
+      "delta_bits": 0.3401892240541642
+    },
+    {
+      "width": 4,
+      "parameters": 224,
+      "runs": [
+        {
+          "seed": 0,
+          "train": {
+            "pairs": 747,
+            "bits": 3.342440607730375,
+            "perplexity": 10.143197496717162
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.6499910645664193,
+            "perplexity": 12.553267816556836
+          }
+        },
+        {
+          "seed": 1,
+          "train": {
+            "pairs": 747,
+            "bits": 3.3410858136404005,
+            "perplexity": 10.133676777981341
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.66391421829392,
+            "perplexity": 12.675003304964596
+          }
+        },
+        {
+          "seed": 2,
+          "train": {
+            "pairs": 747,
+            "bits": 3.3426215328968443,
+            "perplexity": 10.144469612250978
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.6375688538226476,
+            "perplexity": 12.44564291659821
+          }
+        },
+        {
+          "seed": 3,
+          "train": {
+            "pairs": 747,
+            "bits": 3.3209987151653455,
+            "perplexity": 9.993560105163107
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.658672007044002,
+            "perplexity": 12.629030683608654
+          }
+        },
+        {
+          "seed": 4,
+          "train": {
+            "pairs": 747,
+            "bits": 3.3209655419633703,
+            "perplexity": 9.993330316769162
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.65849227142736,
+            "perplexity": 12.62745741610295
+          }
+        }
+      ],
+      "median_bits": 3.65849227142736,
+      "median_perplexity": 12.62745741610295,
+      "delta_bits": 0.13152121144856288
+    },
+    {
+      "width": 8,
+      "parameters": 448,
+      "runs": [
+        {
+          "seed": 0,
+          "train": {
+            "pairs": 747,
+            "bits": 3.0639141619552404,
+            "perplexity": 8.362383238427274
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.6003945945956053,
+            "perplexity": 12.129049520630543
+          }
+        },
+        {
+          "seed": 1,
+          "train": {
+            "pairs": 747,
+            "bits": 3.0621475803249503,
+            "perplexity": 8.352149757884328
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.581540822602755,
+            "perplexity": 11.971573005367537
+          }
+        },
+        {
+          "seed": 2,
+          "train": {
+            "pairs": 747,
+            "bits": 3.0695482796890716,
+            "perplexity": 8.395104477513161
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.578020483839995,
+            "perplexity": 11.942396627092272
+          }
+        },
+        {
+          "seed": 3,
+          "train": {
+            "pairs": 747,
+            "bits": 3.0651227011897646,
+            "perplexity": 8.369391304665445
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.608568182642907,
+            "perplexity": 12.197961671297158
+          }
+        },
+        {
+          "seed": 4,
+          "train": {
+            "pairs": 747,
+            "bits": 3.0662378299661284,
+            "perplexity": 8.375862912796928
+          },
+          "test": {
+            "pairs": 234,
+            "bits": 3.5625478081458013,
+            "perplexity": 11.815000687484197
+          }
+        }
+      ],
+      "median_bits": 3.581540822602755,
+      "median_perplexity": 11.971573005367537,
+      "delta_bits": 0.054569762623958074
+    }
+  ]
+}
