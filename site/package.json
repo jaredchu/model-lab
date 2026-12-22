@@ -1,5 +1,13 @@
 {
-  "name":"model-lab-site", "private":true, "type":"module",
-  "scripts":{"build":"node --test test.mjs && astro build", "test":"node --test test.mjs"},
-  "dependencies":{"astro":"7.5.3"}
+  "name": "model-lab-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --test test.mjs && astro build && python3 -I check_site.py",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "sharp": "0.35.6"
+  }
 }

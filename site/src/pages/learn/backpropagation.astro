@@ -1,10 +1,14 @@
 ---
+import Byline from '../../components/Byline.astro';
+import {pageFor} from '../../notebook.mjs';
 import Layout from '../../components/Layout.astro';
+const page = pageFor(Astro.url.pathname);
 ---
 <Layout title="Backpropagation through a shared weight"
   description="Follow two paths through a simple model, add their gradients and work out why a weight gradient can vanish even when the loss is positive."><article>
-<p class="tag">Lesson 02 / Training</p><h1>One weight, two paths</h1>
-<p class="lead">A weight can affect a prediction in more than one place. What happens if we follow just one path back from the loss?</p>
+<p class="tag">{page.series}</p><h1>One weight, two paths</h1>
+<Byline/>
+<p class="lead">Backpropagation applies the chain rule from the loss back to each parameter. When a weight affects the prediction along several paths, its gradient is the sum of their contributions. What happens if we follow just one path back from the loss?</p>
 <p>In <a href="/learn/gradient-descent/">Lesson 01</a> we subtracted a gradient to update a weight. This time we’ll work out where that gradient comes from. We use the same number <i>w</i> twice, first to compute a hidden value <i>h</i>, then to multiply that value.</p>
 <pre>{`h = w × x + b
 prediction = w × h
@@ -18,4 +22,5 @@ loss = (prediction − target)²`}</pre>
 <p>Change only b, from 1 to −4. Before opening the answer, work out the prediction, the loss and both contributions. Would gradient descent move either parameter?</p>
 <details><summary>Check your calculation</summary><p>Both h and the prediction become −2. The loss is 9 and g is −6. The direct contribution is (−6) × (−2) = 12. The indirect contribution is (−6) × 1 × 2 = −12. They cancel. A plain gradient step leaves w unchanged, but the bias gradient is −6, so a positive learning rate increases b.</p></details>
 <p>A zero derivative for one parameter does not mean that the model fits the data.</p>
+<p>Compare the <a href={page.source+'learn/backprop.py'}>worked Python example</a> with <a href="https://docs.pytorch.org/docs/stable/notes/autograd.html">PyTorch’s autograd mechanics</a> for the general case.</p>
 <a class="cta" href="/experiments/002-backprop/">Check against PyTorch <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-right"/></svg></a></article></Layout>

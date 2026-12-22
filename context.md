@@ -35,6 +35,11 @@ surfaces. Following the [NavSEO checklist](https://navseo.com/learn/off-page-seo
 test the documented commands from a clean clone and verify topic and README
 search separately. Neither proves Google indexing or citations.
 
+The [publication checks](site/README.md#publishing-a-notebook-entry) connect
+visible research summaries and source revisions to article metadata and
+social previews. Keep the linked author, dates and limitations accurate per
+[NavSEO’s citation guidance](https://navseo.com/learn/ai-citation-seo/original-research-as-citation-assets/).
+
 ## Next
 
 1. Fit a nonlinear curve and compare with a linear baseline on held-out inputs.

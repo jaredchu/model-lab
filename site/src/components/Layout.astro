@@ -1,11 +1,12 @@
 ---
 import '../style.css';
+import {author,describe,repo} from '../notebook.mjs';
 interface Props { title: string; description: string; }
 const {title, description} = Astro.props;
 const nav = [['Learn','learn'], ['Experiments','experiments'], ['Method','methodology'], ['About','about']];
 const path = Astro.url.pathname;
-const canonical = new URL(path, Astro.site);
-const repo = 'https://github.com/jaredchu/model-lab';
+const {canonical,preview,trail,page,schema} = describe(Astro.site,path,title,description);
+const alt = `Model Lab: ${page.line1} ${page.line2}`;
 ---
 <!doctype html>
 <html lang="en">
@@ -14,13 +15,21 @@ const repo = 'https://github.com/jaredchu/model-lab';
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <title>{title} · Model Lab</title>
     <meta name="description" content={description}/>
-    <meta name="author" content="Jared Chu"/>
+    <meta name="author" content={author}/>
     <link rel="canonical" href={canonical}/>
     <meta property="og:site_name" content="Model Lab"/>
-    <meta property="og:type" content="website"/>
+    <meta property="og:type" content={page.series ? "article" : "website"}/>
     <meta property="og:title" content={title}/>
     <meta property="og:description" content={description}/>
-    <meta property="og:url" content={canonical.href}/>
+    <meta property="og:url" content={canonical}/>
+    <meta property="og:image" content={preview}/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta property="og:image:alt" content={alt}/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:image" content={preview}/>
+    <meta name="twitter:image:alt" content={alt}/>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replaceAll('<','\\u003c')}/>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
     <script is:inline>
       try {
@@ -43,7 +52,14 @@ const repo = 'https://github.com/jaredchu/model-lab';
         </button>
       </div>
     </header>
-    <main id="main"><slot/></main>
+    <main id="main">
+      {trail.length > 0 && <nav class="crumbs" aria-label="Breadcrumb">
+        {trail.map((item,i) => i===trail.length-1
+          ? <span aria-current="page">{item.label}</span>
+          : <><a href={item.path}>{item.label}</a><svg class="icon" aria-hidden="true" width="14" height="14"><use href="/tabler.svg#slash"/></svg></>)}
+      </nav>}
+      <slot/>
+    </main>
     <footer>
       <span><img src="/mark.svg" width="22" height="22" alt=""/>Model Lab <svg class="icon slash" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#slash"/></svg> <a href="https://jaredchu.com/">Jared Chu <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-up-right"/></svg></a></span>
       <a href={repo}>Source on GitHub <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-up-right"/></svg></a>

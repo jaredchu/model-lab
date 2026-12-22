@@ -44,9 +44,9 @@ figcaption, .parameter, .legend, .controls {display:flex;align-items:center}
 .mast a, .cta, .entries a, .index h2 a, footer a {text-decoration:none}
 .brand {gap:10px;font-size:1.46rem;font-weight:650;letter-spacing:-.055em}
 nav {gap:clamp(1.2rem,3vw,2.25rem);margin-left:auto}
-nav a,.tools a {font-size:.93rem;font-weight:500;letter-spacing:-.015em;padding-block:.55rem}
+.mast nav a,.tools a {font-size:.93rem;font-weight:500;letter-spacing:-.015em;padding-block:.55rem}
 nav a {color:var(--secondary)}
-nav [aria-current], nav a:hover, .tools a:hover, footer a:hover {color:var(--ink);text-decoration:underline;text-underline-offset:.42em}
+.mast nav [aria-current], nav a:hover, .tools a:hover, footer a:hover {color:var(--ink);text-decoration:underline;text-underline-offset:.42em}
 .tools {gap:1.1rem}
 .tools:before {content:'';height:19px;border-left:1px solid var(--line)}
 #theme {width:38px;height:38px;margin-right:-9px}
@@ -165,7 +165,7 @@ output {font-weight:bold}
 @media(max-width:800px) {
   body {max-width:660px}
   .mast {min-height:0;flex-wrap:wrap;justify-content:space-between;gap:.55rem;padding:1.1rem 0 .35rem}
-  nav {order:3;flex-basis:100%;justify-content:space-between;gap:.3rem}
+  .mast nav {order:3;flex-basis:100%;justify-content:space-between;gap:.3rem}
   .tools:before {display:none}
   .hero,.index,.demo {grid-template-columns:minmax(0,1fr);gap:2.3rem}
   .hero,.demo {padding:3rem 0}
@@ -180,7 +180,7 @@ output {font-weight:bold}
 @media(max-width:520px) {
   .brand {font-size:1.32rem}
   .brand img {width:31px;height:31px}
-  nav a,.tools a {font-size:.875rem}
+  .mast nav a,.tools a {font-size:.875rem}
   .hero {padding-top:2.45rem;gap:1.85rem}
   .hero h1 {margin:1.12rem 0;font-size:12.55vw}
   .lead,article p.lead {font-size:1.1rem}
@@ -203,3 +203,14 @@ output {font-weight:bold}
   #steps {columns:1}
   pre {font-size:.84rem;padding:.95rem}
 }
+
+.crumbs {width:min(100%,710px);margin:2rem auto 0;flex-wrap:wrap;gap:.35rem .7rem;color:var(--muted);font: .8rem/1.6 var(--mono)}
+.crumbs a {padding:.3rem 0}
+.crumbs [aria-current] {color:var(--secondary)}
+.crumbs + article {margin-top:2.25rem}
+article p.byline:not(.tag) {font: .84rem/1.7 var(--mono);color:var(--muted);margin-top:-.35rem}
+.citation {border-top:1px solid var(--line);margin-top:2.5rem}
+.citation h2 {font-size:1.5rem;margin-top:2rem}
+.citation p:not(.tag) {font-size:1rem;margin:.6rem 0}
+.citation pre {white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;font-size:.88rem}
+.citation details {margin-top:1rem}

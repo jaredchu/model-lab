@@ -1,0 +1,22 @@
+---
+import {author,pageFor,repo} from '../notebook.mjs';
+const page=pageFor(Astro.url.pathname);
+const url=new URL(page.path,Astro.site).href;
+const {revision}=page;
+const year=page.published.slice(0,4);
+const title=page.citationTitle;
+const bib=`@misc{chu${year}lab${page.series.split(' ')[1]},
+  author = {Chu, Jared},
+  title = {${title}},
+  year = {${year}},
+  howpublished = {Model Lab},
+  url = {${url}},
+  note = {Source revision ${revision}}
+}`;
+---
+<section class="citation">
+  <h2>Cite this experiment</h2>
+  <p>{author} ({year}). <a href={url}>{title}</a>. Model Lab.</p>
+  <p><a href={repo+'/tree/'+revision}>Source {revision.slice(0,7)}</a> · <a href="/methodology/">Method and limitations</a></p>
+  <details><summary>BibTeX</summary><pre>{bib}</pre></details>
+</section>

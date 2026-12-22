@@ -14,3 +14,22 @@ compare the JSON against `python3 dist/experiment.py`. Do not deploy from tests.
 Experiment 002 uses the checked-in CPU comparison. From the repository root,
 rerun [the optional PyTorch check](../learn/02-backpropagation.md) and verify
 its results against `experiments/002-backprop.json` before publishing changes.
+
+## Publishing a notebook entry
+
+Add the page and its identity in [notebook.mjs](src/notebook.mjs). Use the real
+publication date, changing the modification date only for substantive edits.
+Keep the code revision pinned to the evidence for that entry. For experiments,
+state the result, baseline, procedure, inputs and limits in visible HTML. Use
+the shared byline and citation components. Check the generated BibTeX and
+source links, not just the chart. The card renderer needs fonts available to
+Sharp (generic sans and monospace); check wrapping after changing titles.
+
+`npm run build` also runs [offline publication checks](check_site.py). They
+compare the sitemap, canonicals, JSON-LD, dates, links and preview images.
+They are consistency checks, not schema certification or proof of indexing.
+Before deploying from a Git checkout with the cited commits available, run
+`python3 -I check_site.py --check-sources` from `site/` after building. This
+compares the linked source files to the cited revisions byte for byte.
+After publishing, verify the actual responses separately from Search Console
+coverage, field performance data and any observed citations.
