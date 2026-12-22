@@ -1,0 +1,19 @@
+---
+import Lesson from '../../components/Lesson.astro';
+import WeightBench from '../../components/WeightBench.astro';
+---
+<Lesson heading="How do we count every mistake?"
+  takeaway="A loss is one number we try to make smaller. Mean squared error gives big misses extra weight."
+  bridge="Loss tells you how badly a setting performs. To improve it, you also need to know which way is downhill.">
+<p class="lead">Two guesses miss by +4 and −4. Adding them hid both mistakes. Let’s turn each one into a positive cost before we add.</p>
+<h2>Square first, then average</h2>
+<p>Squaring means multiplying a number by itself. Both 4 × 4 and (−4) × (−4) give 16. At weight 1 the four errors become four costs:</p>
+<pre>{`errors      +4   +2   −2   −4
+squared     16    4    4   16
+average     (16 + 4 + 4 + 16) / 4 = 10`}</pre>
+<p>That average is the <strong>mean squared error</strong>, or MSE. It’s our <strong>loss function</strong>: a rule for scoring the model’s mistakes. Lower is better.</p>
+<p>Before moving the slider from 1 to 2, predict what happens if you cut every error in half.</p>
+<WeightBench mode="loss"/>
+<details><summary>Check the new loss</summary><p>The errors become +2, +1, −1 and −2. The loss is (4 + 1 + 1 + 4) / 4 = 2.5. Halving an error quarters its square.</p></details>
+<details><summary>Optional · Why not just drop the signs?</summary><p>That works too. The mean absolute error counts a miss of 4 as twice as costly as a miss of 2. Squaring makes it four times as costly. Choosing a loss means choosing which mistakes to emphasize.</p></details>
+</Lesson>

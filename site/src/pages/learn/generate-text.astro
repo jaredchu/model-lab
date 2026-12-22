@@ -1,0 +1,42 @@
+---
+import Lesson from '../../components/Lesson.astro';
+import Bigram from '../../components/Bigram.astro';
+import {sample} from '../../../../experiments/004-bigrams.json';
+---
+<Lesson heading="Build a language model that writes back"
+  takeaway="You can generate text by predicting a distribution, drawing a character and feeding it back. A character bigram remembers only the most recent character."
+  bridge="You’ve reached the end of the current course. The next question is how to let a model use more of its past. That’s the starting point for attention.">
+<p class="lead">A guess becomes a generator when the model gets to read its own answer. Let’s build one small enough to run with a pencil.</p>
+<h2>1. Train on three sentences</h2>
+<p>Use <code>hello.</code>, <code>help.</code> and <code>bell.</code> Write down each adjacent pair without crossing a period. Put each successor into a list for its input. Keep duplicates: a repeated pair should be easier to draw.</p>
+<pre>{`h → e e
+e → l l l
+l → ?
+o → .
+p → .
+b → e`}</pre>
+<details><summary>Check the missing list</summary><p><code>l → l o p l .</code> Two entries come from <code>hello.</code>, one from <code>help.</code> and two from <code>bell.</code> The chance of another <code>l</code> is 2/5. This tiny sampler uses raw counts without smoothing.</p></details>
+<h2>2. Feed a guess back</h2>
+<p>Start with <code>h</code>. Pick an entry at random from its list, write it down, and use it to choose the next list. Stop at a period or after 20 draws. Could the model spell <code>helo.</code>, even though it never saw that sentence?</p>
+<details><summary>Follow one possible path</summary><p>Yes: h → e → l → o → period. All four pairs occurred during training. The model doesn’t know whether the current <code>l</code> is the first or second one in a word.</p></details>
+<details><summary>Optional · Run your generator in Python</summary><pre>{`from random import Random
+rng = Random(0)
+rows = {}
+for line in ('hello.', 'help.', 'bell.'):
+    for a, b in zip(line, line[1:]):
+        rows.setdefault(a, []).append(b)
+
+text = 'h'
+for _ in range(20):
+    text += rng.choice(rows[text[-1]])
+    if text.endswith('.'):
+        break
+print(text)`}</pre><p>Run with Python 3. Change the seed to draw a different sequence of choices. The model stays the same.</p></details>
+<h2>3. Scale up to 24 sentences</h2>
+<p>Switch to the larger, smoothed bigram model from the course. Choose Counts, then use “Sample one” repeatedly. Stop when you draw a period. Reset and try Neural. Both show the top six guesses, but all 28 can be drawn.</p>
+<Bigram/>
+<p>Here’s one recorded sequence from the Python count model, starting at <code>hell</code> with seed 0. Your random draws will usually differ.</p>
+<pre>{sample}</pre>
+<p>Some pairs look familiar, but the model soon loses the word. Try switching between <code>hell</code> and <code>bell</code>. Would remembering the last three characters be enough to distinguish them?</p>
+<details><summary>Check the limit</summary><p>No. Both end in <code>ell</code>. You’d need access to at least the fourth character back to see the difference.</p></details>
+</Lesson>

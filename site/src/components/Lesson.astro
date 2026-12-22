@@ -1,0 +1,29 @@
+---
+import Layout from './Layout.astro';
+import Byline from './Byline.astro';
+import {stepFor,steps,parts} from '../course.mjs';
+import {pageFor} from '../notebook.mjs';
+interface Props {heading:string; takeaway:string; bridge:string; title?:string;}
+const {heading,takeaway,bridge,title}=Astro.props;
+const step=stepFor(Astro.url.pathname)!;
+const previous=steps[step.index-1];
+const part=parts.find(p=>p.id===step.part)!;
+const evidence=step.experiment && pageFor(step.experiment);
+---
+<Layout title={title ?? `${step.label} · ${part.title}`} description={step.summary}>
+  <article class="lesson">
+    <p class="tag">{step.series} · Part {part.id} · About {step.minutes} min</p>
+    <h1>{heading}</h1>
+    <Byline/>
+    <p class="objective"><strong>Goal</strong> {step.summary}<br/>
+      <strong>Before this</strong> {previous ? <a href={previous.path}>{previous.label}</a> : 'Basic arithmetic. No coding required.'}
+    </p>
+    <slot/>
+    {evidence && <p class="evidence"><span>Optional experiment</span><a href={evidence.path}>{evidence.label}</a></p>}
+    <section class="recap">
+      <h2>What to remember</h2>
+      <p>{takeaway}</p><p>{bridge}</p>
+      <button type="button" data-complete hidden>Mark complete</button>
+    </section>
+  </article>
+</Layout>

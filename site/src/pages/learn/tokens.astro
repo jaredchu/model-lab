@@ -1,0 +1,19 @@
+---
+import Lesson from '../../components/Lesson.astro';
+---
+<Lesson heading="How do you feed a word to a model?"
+  takeaway="A token is one unit of text. Its ID is a label, not a measurement. Moving the target sequence one place to the left gives us next-token examples."
+  bridge="The same input can have different successors. How can one model make room for both answers?">
+<p class="lead">Our model knows how to work with numbers. We want it to read <code>bell.</code> and guess what comes next, one character at a time.</p>
+<h2>Choose the pieces</h2>
+<p>We could split text into words, parts of words or individual characters. Each piece is called a <strong>token</strong>. We’ll use characters. Our vocabulary has 28 of them: a space, the lowercase letters a through z, and a period.</p>
+<p>Give the space ID 0, the letters IDs 1 through 26 and the period ID 27. These are addresses. The letter <code>b</code> is not twice as much of anything as <code>a</code>.</p>
+<pre>{`text      b   e   l   l   .
+IDs       2   5  12  12  27`}</pre>
+<h2>Make the text its own teacher</h2>
+<p>Read every character except the last as an input. For each input, use the next character in the original text as the target. You don’t need a person to label these examples.</p>
+<pre>{`input     b   e   l   l
+target    e   l   l   .`}</pre>
+<p>The two copies of <code>l</code> have different targets. Try the same exercise on <code>help.</code> How many pairs do you get? What comes after the <code>l</code>?</p>
+<details><summary>Check the pairs</summary><p>Four: <code>he</code>, <code>el</code>, <code>lp</code> and <code>p.</code> The letter after <code>l</code> is <code>p</code>. We stop at the period rather than pairing it with the first letter of a different sentence.</p></details>
+</Lesson>

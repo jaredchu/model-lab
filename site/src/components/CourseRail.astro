@@ -1,0 +1,26 @@
+---
+import Outline from './Outline.astro';
+import Progress from './Progress.astro';
+---
+<aside class="course-rail" aria-label="Course guide">
+  <Progress/>
+  <details id="contents">
+    <summary>Course outline</summary>
+    <a class="all-steps" href="/learn/">Start here · Course overview</a>
+    <Outline compact/>
+  </details>
+</aside>
+<script>
+  const contents = document.querySelector<HTMLDetailsElement>('#contents')!;
+  const rail = contents.closest('aside')!;
+  const small = matchMedia('(max-width: 960px)');
+  function arrange() {
+    contents.open = !small.matches;
+    if (contents.open) {
+      const link = contents.querySelector('[aria-current]')!;
+      rail.scrollTop += link.getBoundingClientRect().top - rail.getBoundingClientRect().top - rail.clientHeight/2;
+    }
+  }
+  arrange();
+  small.addEventListener('change',arrange);
+</script>

@@ -1,45 +1,26 @@
 ---
-import Layout from '../../components/Layout.astro';
-import Byline from '../../components/Byline.astro';
+import Lesson from '../../components/Lesson.astro';
 import Bigram from '../../components/Bigram.astro';
 import {pageFor} from '../../notebook.mjs';
-import {alpha,sample} from '../../../../experiments/004-bigrams.json';
+import {alpha} from '../../../../experiments/004-bigrams.json';
 const page=pageFor(Astro.url.pathname);
 ---
-<Layout title="Character bigrams: predict the next token in Python"
-  description="Type a prefix and compare predictions from counts and a neural bigram. Learn character tokenization, smoothing, sampling and perplexity."><article>
-<p class="tag">{page.series}</p><h1>What comes after “hell”?</h1>
-<Byline/>
+<Lesson heading="What comes after “hell”?" title="Character bigrams: predict the next token in Python"
+  takeaway="A bigram looks up a distribution using one character of context. Smoothing leaves a little probability for pairs we did not see."
+  bridge="We started with counts. A neural network produces scores instead. How do we turn those scores into probabilities?">
 <p class="lead">Maybe you expect an <code>o</code>. Our first language model prefers another <code>l</code>. It makes exactly the same prediction after <code>bell</code>. Why?</p>
 <h2>Give the model one clue</h2>
 <p>A <strong>bigram</strong> is a pair of consecutive tokens. A character bigram model uses the last character to predict the next one. A unigram model ignores the prefix entirely.</p>
 <p>Change <code>hell</code> to <code>bell</code>, then to <code>help</code>. Compare Counts and Neural. Which edit changes the predictions? Switch to Unigram and try again.</p>
 <Bigram/>
 <p>The bars show the six most probable characters on a 0–100% scale. “Sample one” draws from all 28, not just the most likely. The counts are training observations, not generated text. For Neural they show the data used to train the layer. A period ends each training sentence: if you continue after one, both bigrams have only a uniform fallback.</p>
-<h2>Turn a word into training examples</h2>
-<p>Tokenization maps text to units a model can use. Here each character is one token. Assign 0 to a space, 1 through 26 to the letters a through z, and 27 to a period. Larger language models often use pieces of words instead.</p>
-<pre>{`Text     b   e   l   l   .
-IDs      2   5  12  12  27
-
-Input    b   e   l   l
-Target   e   l   l   .`}</pre>
-<p>This example gives us four pairs. At the first <code>l</code> the target is another <code>l</code>. At the second it’s a period. With the same input both times, a model needs a distribution over possible answers.</p>
 <h2>Build one row by hand</h2>
-<p>In the training set, 53 pairs start with <code>l</code>. Thirteen end with <code>l</code> and seven end with <code>o</code>. We add {alpha} to every cell, including those we never observed. This is called smoothing. It gives an unfamiliar pair a small chance instead of zero.</p>
+<p>In our 24 training sentences, 53 pairs start with <code>l</code>. Thirteen end with <code>l</code> and seven end with <code>o</code>. We add {alpha} to every cell, including those we never observed. This is called smoothing. It gives an unfamiliar pair a small chance instead of zero. The notation P(l | l) means the chance of drawing an l given that the last character was l.</p>
 <pre>{`P(l | l) = (13 + 0.1) / (53 + 28 × 0.1)
          = 13.1 / 55.8 ≈ 23.48%`}</pre>
 <details><summary>What probability does “o” get?</summary><p>7.1 / 55.8 ≈ 12.72%. Open the full table after typing <code>hell</code> to check it. Seven of the 53 pairs also end with <code>e</code>.</p></details>
-<h2>Replace the counts with learned scores</h2>
-<p>In <a href="/learn/neural-networks/">Lesson 03</a> a layer predicted a number. Here a layer produces 28 scores, called logits. We represent the current character by a vector with one 1 and 27 zeros. Multiplying that vector by a 28 × 28 matrix simply selects a row.</p>
-<pre>{`scores = logits[current_id]
-probabilities = scores.softmax(dim=0)`}</pre>
-<p>Softmax turns scores into positive probabilities that sum to one. We train the matrix to give commonly observed successors more probability. We include the same smoothing as the count model. No amount of training can tell this layer what came before the last character.</p>
-<h2>Score a prediction or write new text?</h2>
-<p>To score a sentence, give the model the true preceding character each time. The cost of a correct target with probability <i>p</i> is −log₂(<i>p</i>) bits. A 50% guess costs one bit, a 25% guess two. The mean cost is cross-entropy. Perplexity is 2 raised to that mean: lower means less surprise.</p>
-<p>To generate text, feed back the character you just sampled instead. This is what the count model produced from <code>hell</code> with Python seed 0:</p>
-<pre>{sample}</pre>
-<p>Some adjacent letters look familiar, but the model quickly loses the word. What extra clue would it need to distinguish <code>hell</code> from <code>bell</code>? Would even the last three characters be enough?</p>
-{!page.draft && <p><a href={page.source+'learn/04-bigrams.md'}>Try the Python exercise</a></p>}
-<a class="cta" href="/experiments/004-bigrams/">Compare held-out predictions <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-right"/></svg></a>
-<p>Next: <a href="/learn/embeddings/">Can four numbers stand in for 28?</a></p>
-</article></Layout>
+<h2>What changes with a neural model?</h2>
+<p>Instead of storing counts we can learn one score per possible pair. The current character ID selects one of 28 rows, each with 28 scores. That’s 784 adjustable numbers. The Neural option shows predictions from that trained table, using the same smoothing in its training objective.</p>
+<details><summary>Why does a period give equal odds?</summary><p>A period ends each sentence. It never has a successor in training, so every count in its row starts at zero. Adding the same small amount to all 28 counts makes them equally likely.</p></details>
+<p><a href={page.source+'learn/04-bigrams.md'}>Try the Python exercise</a></p>
+</Lesson>

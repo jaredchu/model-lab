@@ -1,0 +1,35 @@
+---
+import Lesson from '../../components/Lesson.astro';
+import ActivationPlot from '../../components/ActivationPlot.astro';
+import data from '../../../../experiments/003-activations.json';
+import {error} from '../../fit.mjs';
+---
+<Lesson heading="Fit a curve, then test between the dots"
+  takeaway="Architecture determines which shapes a network can represent. Checking new inputs helps distinguish a useful curve from a fit to a few points."
+  bridge="Our target has always been a number. To predict a letter, we first need a way to represent text with numbers.">
+<p class="lead">Two networks can both hit the dots and still disagree between them. Your task is to measure the error at a point that neither network trained on.</p>
+<h2>1. Define a fair test</h2>
+<p>The target is x². The model trains on 17 equally spaced inputs from −1 to 1. We keep the 16 midpoints between them for testing. At each midpoint, square the difference between the prediction and the target, then average. That’s the midpoint MSE.</p>
+<h2>2. Check one prediction by hand</h2>
+<p>Halfway between 0 and 0.125 is 0.0625. The correct answer is 0.0625² = 0.00390625. At the final checkpoint the stacked linear model predicts about 0.375. What does that one mistake cost?</p>
+<details><summary>Check the squared error</summary><p>(0.375 − 0.00390625)² ≈ 0.1377. This is one point’s cost. The reported midpoint MSE averages all 16 costs, so it won’t match this one number.</p></details>
+<ActivationPlot/>
+<noscript><p>The static table shows Stacked. Use the ReLU prediction in the answer below for the comparison.</p></noscript>
+<p>In the chart above, choose ReLU and open “Predictions at all 33 inputs.” Find the same test point. Subtract its target from the prediction and square the result. Did this particular point improve?</p>
+<details><summary>Check the ReLU prediction at epoch 1,000</summary><p>ReLU predicts about 0.010811. Its squared error here is about 0.0000477. That’s much smaller than 0.1377, but we should check all the other midpoints too.</p></details>
+<h2>3. Compare the whole curve</h2>
+<p>Compare Linear with Stacked at epoch 1,000. Then switch from Stacked to ReLU or Tanh. These last three use the same starting weights. Move the slider back toward zero to see how each fit developed.</p>
+<p>Dots mark training targets. The lines connect 33 sampled points. The slider replays ten saved snapshots from one initialization (seed 0), not live training. Here one epoch is one update on all 17 training points.</p>
+<h2>4. Check the result</h2>
+<p>Which change helped more: adding another straight layer, or adding a bend?</p>
+<details><summary>Compare the final midpoint errors</summary>
+<p>{data.models.map(m=>`${m.name}: ${error(data.grid,m.frames.at(-1)!.prediction).toPrecision(4)}`).join(' · ')}.</p>
+<p>Stacking straight layers didn’t help. Both activations reduced the error on these inputs. Seed 0 was the best Tanh run, so don’t treat this one curve as typical.</p></details>
+<details><summary>Optional Python · How did the model train?</summary>
+<pre>{`optimizer.zero_grad()
+prediction = model(train_x)
+loss = (prediction - target).square().mean()
+loss.backward()
+optimizer.step()`}</pre>
+<p>Each update clears the old gradients, makes predictions, measures the error, runs backpropagation and adjusts the parameters. Here the optimizer is Adam, which adapts the update size using earlier gradients. Only the training inputs take part.</p></details>
+</Lesson>

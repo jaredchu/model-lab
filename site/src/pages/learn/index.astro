@@ -1,12 +1,30 @@
 ---
 import Layout from '../../components/Layout.astro';
-import Notebook from '../../components/Notebook.astro';
+import Outline from '../../components/Outline.astro';
+import Progress from '../../components/Progress.astro';
+import {steps} from '../../course.mjs';
 ---
-<Layout title="Machine learning lessons in Python"
-  description="Start with a one-weight model, trace backpropagation, fit a curve with a neural network and predict text with bigrams and embeddings."><article>
-  <p class="tag">Learning path</p><h1>Lessons</h1>
-  <p class="lead">Work through a prediction on paper, then check it against a small program. No GPU or account needed.</p>
-  <Notebook kind="learn"/>
-  <h2>Planned lessons</h2>
-  <ol start="6"><li>Causal attention: decide which past tokens a model can use.</li><li>Train a tiny transformer and check it against a simpler baseline.</li></ol>
-</article></Layout>
+<Layout title="Course: build a small language model from scratch"
+  description="Start with arithmetic and learn how to train a model, fit a curve and generate text. Follow the learning path or return to your last lesson.">
+  <div class="syllabus">
+    <p class="tag">Start here · Course overview</p>
+    <h1>Build a language model, one step at a time.</h1>
+    <p class="lead">First you’ll predict a number. Then you’ll learn to predict a letter. The final lab turns those predictions into a text generator.</p>
+    <div class="actions"><a class="cta" href={steps[0].path} data-start>Start Lesson 01 →</a>
+      <span>About {steps.reduce((n,s)=>n+Number(s.minutes),0)} min · Go at your own pace</span></div>
+    <Progress/>
+    <details class="prep"><summary>What do I need? How do I study?</summary>
+      <p>Bring a pencil and basic arithmetic. No calculus, Python setup or GPU required. Try each question before opening its answer. If you know some Python, run the optional code to check your reasoning.</p>
+      <p>Each part ends in a practice lab. Experiments are optional reports, not homework. Use <strong>Mark complete</strong> when you can explain a step. This browser remembers completed steps and your last lesson when storage is available. No account or sync.</p>
+    </details>
+    <Outline/>
+    <aside class="planned"><h2>Where this leads</h2>
+      <p>Planned, not yet available. The current course ends with a character model that sees only one previous token.</p>
+      <ol start="4" type="I">
+        <li><strong>Attention.</strong> Use more context. Build queries, keys and values, then mask out future tokens.</li>
+        <li><strong>Transformers.</strong> Add positions, multiple heads, residual connections and normalization to build a tiny GPT-style model.</li>
+        <li><strong>Training in practice.</strong> Prepare data, evaluate on unseen cases and explore GPUs, fine-tuning and LoRA.</li>
+      </ol>
+    </aside>
+  </div>
+</Layout>

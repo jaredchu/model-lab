@@ -1,20 +1,22 @@
 ---
-import Byline from '../../components/Byline.astro';
+import Lesson from '../../components/Lesson.astro';
 import {pageFor} from '../../notebook.mjs';
-import Layout from '../../components/Layout.astro';
 const page = pageFor(Astro.url.pathname);
 ---
-<Layout title="Backpropagation through a shared weight"
-  description="Follow two paths through a simple model, add their gradients and work out why a weight gradient can vanish even when the loss is positive."><article>
-<p class="tag">{page.series}</p><h1>One weight, two paths</h1>
-<Byline/>
-<p class="lead">Backpropagation applies the chain rule from the loss back to each parameter. When a weight affects the prediction along several paths, its gradient is the sum of their contributions. What happens if we follow just one path back from the loss?</p>
-<p>In <a href="/learn/gradient-descent/">Lesson 01</a> we subtracted a gradient to update a weight. This time we’ll work out where that gradient comes from. We use the same number <i>w</i> twice, first to compute a hidden value <i>h</i>, then to multiply that value.</p>
+<Lesson heading="One weight, two paths" title="Backpropagation through a shared weight"
+  takeaway="Going backward, multiply slopes along each path and add contributions where paths meet. A zero gradient for one weight need not mean a good prediction."
+  bridge="Even a correct gradient can’t teach a straight line to bend. Next we’ll change the shape of the model.">
+<p class="lead">Suppose you turn one dial and two gears move. To predict the total effect you have to follow both gears. The same goes for our shared weight.</p>
+<p>Return to the <a href="/learn/forward-pass/">forward pass</a> with input 2, target 1, weight 1 and bias 1.</p>
 <pre>{`h = w × x + b
 prediction = w × h
 loss = (prediction − target)²`}</pre>
-<h2>Run it forward</h2><p>Take x = 2, target = 1, w = 1 and bias b = 1. The hidden value is 3, so the prediction is 3. The error is 2 and the loss is 4. Now work backward: the derivative of the loss with respect to the prediction is twice the error, or 4. Call this <i>g</i>.</p>
-<h2>Follow both paths</h2>
+<h2>Start with the last mistake</h2>
+<p>The hidden value and prediction are both 3. The error is 2, so the loss is 4. Near that prediction, how quickly does the loss change? The slope of a squared error is twice the error, here 4. Call this slope <i>g</i>.</p>
+<details><summary>Optional math · Why twice the error?</summary><p>Let the error be e. Increasing the prediction by a tiny amount t changes the loss by (e + t)² − e² = 2et + t². Divide by t to get 2e + t. As t shrinks toward zero, the slope approaches 2e.</p></details>
+<h2>Pass the slope backward</h2>
+<p>If one stage doubles small changes and the next triples them, together they multiply changes by six. Multiplying local slopes like this is the <strong>chain rule</strong>. Backpropagation applies it in reverse order, starting with the loss.</p>
+<p>Our weight affects both the final multiplication and the hidden value fed into it. Track each route separately.</p>
 <ol><li><strong>Direct.</strong> Holding h fixed, the prediction changes by h per unit of w. The contribution is g × h = 4 × 3 = <strong>12</strong>.</li>
 <li><strong>Through h.</strong> The loss gradient at h is g × w = 4. The hidden value changes by x per unit of w, so this path contributes 4 × 2 = <strong>8</strong>.</li></ol>
 <p>Since the same w affects both paths, add the contributions. The weight gradient is 20, not 12. The bias enters only through h, with derivative 1, so its gradient is 4.</p>
@@ -23,6 +25,4 @@ loss = (prediction − target)²`}</pre>
 <details><summary>Check your calculation</summary><p>Both h and the prediction become −2. The loss is 9 and g is −6. The direct contribution is (−6) × (−2) = 12. The indirect contribution is (−6) × 1 × 2 = −12. They cancel. A plain gradient step leaves w unchanged, but the bias gradient is −6, so a positive learning rate increases b.</p></details>
 <p>A zero derivative for one parameter does not mean that the model fits the data.</p>
 <p>Compare the <a href={page.source+'learn/backprop.py'}>worked Python example</a> with <a href="https://docs.pytorch.org/docs/stable/notes/autograd.html">PyTorch’s autograd mechanics</a> for the general case.</p>
-<a class="cta" href="/experiments/002-backprop/">Check against PyTorch <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-right"/></svg></a>
-<p>Next: <a href="/learn/neural-networks/">Can a hidden layer bend a line?</a></p>
-</article></Layout>
+</Lesson>

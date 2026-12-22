@@ -38,7 +38,7 @@ const bits = (x:number)=>x.toFixed(4);
 <pre>{`uv run --no-project --python 3.12 \\
   --with torch==${data.torch} --with numpy==2.5.5 \\
   python -m learn.embeddings --json`}</pre>
-<p>Apple M4 CPU, one thread, float64, $0 cloud spend. The baseline uses <code>learn/bigrams.py</code> from Lesson 04.</p>
+<p>Apple M4 CPU, one thread, float64, $0 cloud spend. The baseline uses <code>learn/bigrams.py</code> from the character bigram exercise.</p>
 {page.draft ? <p>Local draft: <code>learn/embeddings.py</code> and <code>experiments/005-embeddings.json</code>.</p> : <p><a href={page.source+'learn/embeddings.py'}>Training code</a> · <a href={page.source+'learn/bigrams.py'}>Baseline and data</a> · <a href={page.source+'experiments/005-embeddings.json'}>All scores</a></p>}
 <h2>Limitations</h2>
 <p>These short texts share vocabulary and style. Neighboring pairs overlap. The seeds vary initialization, not the test set. Equal update counts do not guarantee convergence or equal compute. We measured parameter counts, not speed or memory use. Nothing here tests longer context or word meanings.</p>

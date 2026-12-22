@@ -1,0 +1,20 @@
+---
+import Lesson from '../../components/Lesson.astro';
+import WeightBench from '../../components/WeightBench.astro';
+---
+<Lesson heading="How wrong was the guess?"
+  takeaway="Signed error tells us whether a prediction is too high or too low. The input matters when we decide how to change a weight."
+  bridge="Opposite errors can cancel out. We need a score that counts both mistakes.">
+<p class="lead">Your dial is set to 1. For an input of 2, the machine says 2 instead of 6. It’s four short. How do we record that?</p>
+<h2>Keep the sign</h2>
+<p>Subtract the target from the guess. A negative <strong>error</strong> means the guess is too low. A positive one means it’s too high. The distance from zero tells us how far off we are.</p>
+<pre>{`error = prediction − target
+      = 2 − 6
+      = −4`}</pre>
+<p>Now try −2. The machine says −2 instead of −6. That’s an error of +4. Does the weight need to go up or down to fix both mistakes? Try 2, then 3.</p>
+<WeightBench mode="error"/>
+<h2>Two signs, one change</h2>
+<details><summary>Why did increasing the weight help both?</summary><p>A larger weight makes the positive guess larger and the negative guess more negative. At w = 3 both are right. The sign of the error by itself doesn’t tell us which way to turn the dial.</p></details>
+<p>Set the weight back to 1. Add up all four errors. If you trusted that sum alone, what would you conclude?</p>
+<details><summary>Check the sum</summary><p>4 + 2 − 2 − 4 = 0. The sum looks perfect even though every guess is wrong.</p></details>
+</Lesson>

@@ -1,0 +1,64 @@
+<div class="course-progress" hidden>
+  <span role="status"></span>
+  <progress aria-label="Course completion"></progress>
+  <small>Saved in this browser only.</small>
+</div>
+<script>
+  import {key,readProgress,resume} from '../progress.mjs';
+  import {steps} from '../course.mjs';
+  const current = steps.find(s=>s.path===location.pathname);
+  const panel = document.querySelector<HTMLElement>('.course-progress')!;
+  const button = document.querySelector<HTMLButtonElement>('[data-complete]');
+  const start = document.querySelector<HTMLAnchorElement>('[data-start]');
+  const defaultText = start?.textContent;
+  const bar = panel.querySelector('progress')!;
+  const status = panel.querySelector('[role=status]')!;
+  bar.max = steps.length;
+
+  function update(action:'visit'|'toggle'|'refresh') {
+    let state;
+    try {
+      state = readProgress(localStorage.getItem(key));
+      if (current && action !== 'refresh') {
+        state.last = current.path;
+        if (action === 'toggle') {
+          state.done = state.done.includes(current.path) ? state.done.filter(p=>p!==current.path) : [...state.done,current.path];
+        }
+        localStorage.setItem(key, JSON.stringify(state));
+      }
+    } catch {
+      // The static syllabus and pagination work without browser storage.
+      if (button) button.hidden = true;
+      panel.hidden = false;
+      bar.hidden = true;
+      panel.querySelector('small')!.hidden = true;
+      status.textContent = 'Progress saving is unavailable in this browser.';
+      return;
+    }
+    const next = resume(state);
+    const started = !!state.last || state.done.length>0;
+    if (start) {
+      start.href = next?.path ?? steps[0].path;
+      start.textContent = !started ? defaultText! : next ? `Continue · ${next.label}` : 'Review from the beginning →';
+    }
+    panel.hidden = !started;
+    bar.hidden = false;
+    panel.querySelector('small')!.hidden = false;
+    bar.value = state.done.length;
+    status.textContent = `${next ? '' : 'Course complete · '}${bar.value} of ${bar.max} steps complete`;
+    document.querySelectorAll<HTMLAnchorElement>('[data-step]').forEach(link=>{
+      const done = state.done.includes(link.pathname);
+      link.toggleAttribute('data-done',done);
+      link.querySelector<HTMLElement>('[data-tick]')!.hidden = !done;
+    });
+    if (button && current) {
+      const done = state.done.includes(current.path);
+      button.hidden = false;
+      button.textContent = done ? '✓ Completed · Undo' : 'Mark complete';
+    }
+  }
+  update('visit');
+  button?.addEventListener('click',()=>update('toggle'));
+  window.addEventListener('storage',e=>{ if (!e.key || e.key===key) update('refresh'); });
+  window.addEventListener('pageshow',e=>{ if (e.persisted) update('visit'); });
+</script>

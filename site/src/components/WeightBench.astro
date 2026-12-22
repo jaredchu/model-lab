@@ -1,0 +1,50 @@
+---
+interface Props {mode:'prediction'|'error'|'loss'|'slope';}
+const {mode}=Astro.props;
+const errors=mode!=='prediction';
+const loss=mode==='loss' || mode==='slope';
+---
+<figure class="bench" data-mode={mode}>
+  <figcaption><span class="tag">Try a weight</span><label for="weight">w = <output for="weight">1</output></label></figcaption>
+  <input aria-label="Weight" id="weight" type="range" min="0" max="6" step="0.5" value="1" disabled/>
+  <div class="limits"><span>0</span><span>3</span><span>6</span></div>
+  <div class="scroll" role="region" tabindex="0" aria-label="Model predictions">
+    <table><thead><tr><th>Input</th><th>Target</th><th>Guess</th>{errors && <th>Error</th>}{loss && <th>Squared</th>}</tr></thead>
+      <tbody>{[-2,-1,1,2].map(x=><tr data-x={x}><th scope="row">{x}</th><td>{3*x}</td><td data-guess>{x}</td>{errors && <td data-error>{-2*x}</td>}{loss && <td data-square>{4*x*x}</td>}</tr>)}</tbody>
+    </table>
+  </div>
+  {loss && <p role="status">Mean squared error: 10{mode==='slope'?' · Slope: −10':''}</p>}
+  <noscript>Shown at w = 1. Multiply each input by a new weight to try it on paper.</noscript>
+</figure>
+<script>
+  const bench = document.querySelector<HTMLElement>('.bench')!;
+  const slider = bench.querySelector('input')!;
+  function update(){
+    const w=Number(slider.value);
+    bench.querySelector('output')!.value=String(w);
+    const rows=bench.querySelectorAll<HTMLElement>('[data-x]');
+    let total=0, slope=0;
+    rows.forEach(row=>{
+      const x=Number(row.dataset.x), prediction=w*x, error=prediction-3*x;
+      row.querySelector('[data-guess]')!.textContent=String(prediction);
+      const errorCell=row.querySelector('[data-error]');
+      const squareCell=row.querySelector('[data-square]');
+      if(errorCell) errorCell.textContent=String(error);
+      if(squareCell) squareCell.textContent=String(error**2);
+      total+=error**2;
+      slope+=2*x*error;
+    });
+    const result=bench.querySelector('[role=status]');
+    if(result) result.textContent=`Mean squared error: ${total/rows.length}` + (bench.dataset.mode==='slope'?` · Slope: ${slope/rows.length}`:'');
+  }
+  slider.disabled=false;
+  slider.addEventListener('input',update);
+  update();
+</script>
+<style>
+.bench {border:1px solid var(--line);padding:clamp(.8rem,3vw,1.5rem);margin:1.8rem 0;font-family:var(--mono)}
+input {display:block;width:100%;margin:.6rem 0 0;min-height:36px}
+.limits {display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.scroll {margin:1rem 0 0}
+.bench [role=status] {font-size:.95rem;margin:1rem 0 0;color:var(--ink)}
+</style>

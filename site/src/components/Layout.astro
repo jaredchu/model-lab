@@ -1,11 +1,15 @@
 ---
 import '../style.css';
+import CourseRail from './CourseRail.astro';
+import CourseLinks from './CourseLinks.astro';
+import {stepFor} from '../course.mjs';
 import {author,describe,repo} from '../notebook.mjs';
 interface Props { title: string; description: string; }
 const {title, description} = Astro.props;
-const nav = [['Learn','learn'], ['Experiments','experiments'], ['Method','methodology'], ['About','about']];
+const nav = [['Course','learn'], ['Experiments','experiments'], ['Method','methodology'], ['About','about']];
 const path = Astro.url.pathname;
 const {canonical,preview,trail,page,schema} = describe(Astro.site,path,title,description);
+const step = stepFor(path);
 const alt = `Model Lab: ${page.line1} ${page.line2}`;
 ---
 <!doctype html>
@@ -53,14 +57,19 @@ const alt = `Model Lab: ${page.line1} ${page.line2}`;
         </button>
       </div>
     </header>
+    <div class:list={['shell',{'reading':!!step}]}>
+    {step && <CourseRail/>}
     <main id="main">
       {trail.length > 0 && <nav class="crumbs" aria-label="Breadcrumb">
         {trail.map((item,i) => i===trail.length-1
           ? <span aria-current="page">{item.label}</span>
           : <><a href={item.path}>{item.label}</a><svg class="icon" aria-hidden="true" width="14" height="14"><use href="/tabler.svg#slash"/></svg></>)}
       </nav>}
+      {step?.experiment===path && <a class="back-course" href={step.path}>← Back to {step.series} · {step.label}</a>}
       <slot/>
+      {step && <CourseLinks/>}
     </main>
+    </div>
     <footer>
       <span><img src="/mark.svg" width="22" height="22" alt=""/>Model Lab <svg class="icon slash" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#slash"/></svg> <a href="https://jaredchu.com/">Jared Chu <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-up-right"/></svg></a></span>
       <a href={repo}>Source on GitHub <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-up-right"/></svg></a>

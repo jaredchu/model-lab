@@ -1,0 +1,18 @@
+---
+import {parts,steps,stepFor} from '../course.mjs';
+const {compact=false}=Astro.props;
+const current=stepFor(Astro.url.pathname);
+---
+<nav class:list={['outline',{compact}]} aria-label="Course outline">
+  {parts.map(part=><section>
+    <h2><span>{part.id}</span> {part.title}</h2>
+    {!compact && <p>{part.goal}</p>}
+    <ol>{steps.filter(step=>step.part===part.id).map(step=><li>
+      <a href={step.path} data-step aria-current={current===step?'step':undefined}>
+        <span class="step-id">{step.series.startsWith('Lab') ? step.series : step.number}</span>
+        <span>{step.label}{!compact && <small>{step.summary}</small>}</span>
+        <span class="step-meta"><span data-tick hidden>✓<span class="sr-only"> Completed</span></span>{!compact && ` ${step.minutes} min`}</span>
+      </a>
+    </li>)}</ol>
+  </section>)}
+</nav>

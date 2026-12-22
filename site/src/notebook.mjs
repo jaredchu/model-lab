@@ -1,3 +1,4 @@
+import {steps} from './course.mjs';
 // One public identity per document. Dates record actual publication and editorial changes.
 export const author = 'Jared Chu';
 export const repo = 'https://github.com/jaredchu/model-lab';
@@ -6,26 +7,21 @@ const first = {published:'2026-12-22', modified:'2026-12-22', revision};
 const activations = {published:'2026-12-22', modified:'2026-12-22', revision:'73bba1388456c25dc7c73c032ee0f73273a4df16'};
 const bigrams = {published:'2026-12-22', modified:'2026-12-22', revision:'b6d6bff215e0713ff95f31198f946f801f93adf1'};
 const embeddings = {published:'2026-12-22', modified:'2026-12-22', revision:'caab13d79097d9f6533b95b17c30931b8451f66d'};
+const published = {
+  'gradient-descent': first, backpropagation: first, 'neural-networks': activations, bigrams, embeddings,
+};
 const summaries = {
-  'embeddings': 'Work out a dot product and see how two short vectors predict the next letter.',
+  ...Object.fromEntries(steps.map(step=>[step.slug,step.summary])),
   '005-embeddings': 'Compare three embedding widths with the full table on eight new sentences.',
-  'bigrams': 'Type a prefix and sample a character. See why a model gives the same odds after “hell” and “bell”.',
   '004-bigrams': 'Measure the value of one character of context and check a learned table against counts.',
-  'neural-networks': 'Try to bend a line with 49 parameters. Switch on an activation and replay the same training task.',
   '003-activations': 'Compare linear layers, ReLU and Tanh on 16 unseen midpoints across five seeds.',
-  'gradient-descent': 'Work out a single update. Change the learning rate and see when training stops converging.',
-  'backpropagation': 'Trace a shared weight along two paths and find out why their gradients can cancel.',
   '002-backprop': 'Compare the chain rule, central differences and automatic differentiation on four inputs.',
   '001-learning-rate': 'Compare six runs with the same starting point and twelve updates apiece.',
 };
 const entries = [
   ['/', 'Home', 'WebPage', 'Model training', 'from first principles'],
-  ['/learn/', 'Lessons', 'CollectionPage', 'Machine learning', 'lessons in Python'],
-  ['/learn/gradient-descent/', 'Gradient descent', 'LearningResource', 'Gradient descent', 'One weight, one step', 'Lesson 01', first],
-  ['/learn/backpropagation/', 'Backpropagation', 'LearningResource', 'Backpropagation', 'One weight, two paths', 'Lesson 02', first],
-  ['/learn/neural-networks/', 'Neural networks', 'LearningResource', 'Neural networks', 'Bending a line', 'Lesson 03', activations],
-  ['/learn/bigrams/', 'Character bigrams', 'LearningResource', 'Character bigrams', 'Predict the next token', 'Lesson 04', bigrams],
-  ['/learn/embeddings/', 'Token embeddings', 'LearningResource', 'Token embeddings', 'Two smaller tables', 'Lesson 05', embeddings],
+  ['/learn/', 'Course', 'CollectionPage', 'Machine learning', 'course outline'],
+  ...steps.map(s=>[s.path, s.label, 'LearningResource', s.label, `Part ${s.part} · ${s.series}`, s.series, published[s.slug] ?? {draft:true}]),
   ['/experiments/', 'Experiments', 'CollectionPage', 'Reproducible', 'experiments'],
   ['/experiments/001-learning-rate/', 'Learning rate and convergence', 'TechArticle', 'Six learning rates', 'Twelve steps', 'Experiment 001', first],
   ['/experiments/002-backprop/', 'Hand gradients vs. PyTorch', 'TechArticle', 'Hand gradients', 'vs. PyTorch', 'Experiment 002', first],
@@ -43,8 +39,7 @@ export const pages = entries.map(([path,label,type,line1,line2,series,record]) =
 }));
 
 export function membersOf(path) {
-  const members = pages.filter(p => p.series && p.parent === path);
-  return path === '/experiments/' ? members.reverse() : members;
+  return pages.filter(p => p.series && p.parent === path);
 }
 
 export function pageFor(path) {

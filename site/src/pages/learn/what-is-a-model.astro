@@ -1,0 +1,23 @@
+---
+import Lesson from '../../components/Lesson.astro';
+import WeightBench from '../../components/WeightBench.astro';
+---
+<Lesson heading="Can you teach a machine one rule?"
+  takeaway="A model makes a guess. Its parameters are the numbers you can adjust to change that guess."
+  bridge="You found a good setting by eye. How could a computer tell that one guess is better than another?">
+<p class="lead">A machine sees 1 and should say 3. It sees 2 and should say 6. What would you want it to say for 5?</p>
+<p>You probably guessed 15. You chose a rule: multiply the input by three. We’ll give the computer a less complete instruction: multiply by <em>some number</em>. Let it learn which one.</p>
+<h2>One dial to turn</h2>
+<p>A <strong>model</strong> is a rule for making predictions. This one has a single adjustable number called a <strong>weight</strong>. Think of it as a dial. Turning it changes every prediction at once.</p>
+<pre>prediction = weight × input</pre>
+<p>We’ll shorten input to <i>x</i> and weight to <i>w</i>. A <strong>target</strong> is the answer we want. At <i>w</i> = 1 our model just repeats the input.</p>
+<p>Move the dial until all four guesses match their targets. Watch what happens to the negative inputs.</p>
+<WeightBench mode="prediction"/>
+<h2>Check yourself</h2>
+<p>Keep the same weight. What should the model say for −4, an input it hasn’t seen?</p>
+<details><summary>Reveal the prediction</summary><p>At w = 3, the prediction is 3 × (−4) = −12. You changed the weight during training, but you keep it fixed to test the rule on new inputs.</p></details>
+<details><summary>Optional · Write the rule in Python</summary><pre>{`def predict(x, w):
+    return w * x
+
+print(predict(-4, 3))`}</pre><p>The star is Python’s multiplication sign. The function takes an input and a weight and gives back one prediction.</p></details>
+</Lesson>

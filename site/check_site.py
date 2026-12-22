@@ -17,6 +17,9 @@ class Document(HTMLParser):
     def __init__(self, html):
         super().__init__()
         self.meta, self.links, self.times, self.scripts = {}, [], [], []
+        self.outline = []
+        self.pagination = {}
+        self.completion = False
         self.in_schema = False
         self.in_trail = self.in_current = False
         self.current = ''
@@ -37,6 +40,12 @@ class Document(HTMLParser):
             self.times.append(date.fromisoformat(a['datetime']))
         elif tag == 'a':
             self.links.append(a['href'])
+            if 'data-step' in a:
+                self.outline.append(a['href'])
+            if a.get('rel') in ('prev', 'next'):
+                self.pagination[a['rel']] = a['href']
+        elif tag == 'button' and 'data-complete' in a:
+            self.completion = True
         elif tag == 'script':
             self.in_schema = a.get('type') == 'application/ld+json'
 
@@ -131,3 +140,30 @@ results = [check(file, url) for url, file in files.items()]
 for values in zip(*results):
     assert len(set(values)) == len(files), 'Repeated title, description or image'
 print(f'Checked metadata, schema relationships and social previews for {len(files)} pages')
+
+
+# Follow the same visible sequence a reader sees, without relying on scripts.
+def read_route(route):
+    return Document(files[SITE + route.lstrip('/')].read_text(encoding='utf-8'))
+
+
+course = '/learn/'
+outline = read_route(course).outline
+assert outline and len(outline) == len(set(outline))
+assert set(outline) == {urlsplit(url).path for url in files if url.startswith(SITE + 'learn/') and url != SITE + 'learn/'}
+assert outline[0] in read_route('/').links
+for i, route in enumerate(outline):
+    lesson = read_route(route)
+    previous = outline[i-1] if i else course
+    following = outline[i+1] if i+1 < len(outline) else course
+    assert lesson.completion and lesson.outline == outline, route
+    assert lesson.pagination == {'prev': previous, 'next': following}, route
+for url in files:
+    if url.startswith(SITE + 'experiments/') and url != SITE + 'experiments/':
+        route = urlsplit(url).path
+        experiment = read_route(route)
+        assert experiment.outline == outline and not experiment.completion, route
+        origin = experiment.pagination['prev']
+        assert origin in outline and route in read_route(origin).links, route
+        assert experiment.pagination['next'] == read_route(origin).pagination['next'], route
+print(f'Checked course navigation across {len(outline)} steps and experiment return links')

@@ -1,0 +1,23 @@
+---
+import Lesson from '../../components/Lesson.astro';
+import {scores} from '../../../../experiments/004-bigrams.json';
+---
+<Lesson heading="How surprising was the next letter?"
+  takeaway="Cross-entropy averages the surprise of the actual targets. Perplexity expresses that same score as an equivalent number of equally likely choices. Lower is better on the same task."
+  bridge="We can now measure what we lose if we shrink the table. Can four numbers per input replace a row of 28?">
+<p class="lead">Two models both guess the wrong letter. One gave the true answer a 40% chance. The other gave it 1%. Should we penalize them equally?</p>
+<h2>Count halvings</h2>
+<p>Look at the probability assigned to the <em>actual</em> next character. Starting at certainty, each time we halve that probability we add one bit of surprise. It costs more to be confidently wrong.</p>
+<pre>{`probability    100%    50%    25%    12.5%
+cost in bits      0      1      2        3`}</pre>
+<p>The formula is −log₂(p), where p is a probability between zero and one, excluding zero. The base-2 logarithm counts powers of two. The minus sign makes the cost positive when p is below one.</p>
+<h2>Score a whole sequence</h2>
+<p>Suppose three real targets received probabilities ½, ¼ and ⅛. Average their costs to get <strong>cross-entropy</strong>. Raise two to that average to get <strong>perplexity</strong>.</p>
+<pre>{`mean cost  = (1 + 2 + 3) / 3 = 2 bits
+perplexity = 2² = 4`}</pre>
+<p>That’s the same average cost as guessing uniformly among four possibilities. It doesn’t mean the model always considers exactly four letters. What would a uniform guess over our entire alphabet score?</p>
+<details><summary>Check the baseline</summary><p>Each character gets 1/28. The average cost is log₂(28), about 4.81 bits. Raising two to that power gives a perplexity of 28.</p></details>
+<h2>Try it on new sentences</h2>
+<p>On six held-out sentences the unigram scored {scores.Unigram.test.perplexity.toFixed(2)} and the count bigram scored {scores.Counts.test.perplexity.toFixed(2)}. That comparison uses the same {scores.Counts.test.pairs} targets. We always supply the true previous character, not the model’s last guess.</p>
+<p>A different test set or a different way of splitting text can change the score.</p>
+</Lesson>

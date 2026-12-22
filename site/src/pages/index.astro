@@ -1,34 +1,37 @@
 ---
 import Layout from '../components/Layout.astro';
-import Plot from '../components/Plot.astro';
 import Surface from '../components/Surface.astro';
-import Notebook from '../components/Notebook.astro';
+import Progress from '../components/Progress.astro';
+import {parts,steps} from '../course.mjs';
 ---
 <Layout title="Model training from first principles"
-  description="Learn model training in Python. Experiment with a learning rate slider, trace gradients by hand and check your results against PyTorch.">
+  description="Learn how a language model works, one prediction at a time. Follow fourteen short lessons and three hands-on labs, from a single weight to generating text.">
   <section class="hero">
     <div>
-      <p class="tag">Jared Chu’s research notebook</p>
+      <p class="tag">Model Lab · From first principles</p>
       <h1>How models<br/>learn.</h1>
-      <p class="lead">Explore model training from first principles with interactive lessons, runnable Python and reproducible experiments.</p>
+      <p class="lead">Start with one adjustable number. By the last lab, you’ll build a small language model that predicts the next letter.</p>
       <div class="actions">
-        <a class="cta" href="/learn/gradient-descent/">Start learning <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-right"/></svg></a>
-        <a class="jump" href="#experiments">Experiments <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-down"/></svg></a>
+        <a class="cta" href={steps[0].path} data-start>Start learning →</a>
+        <a class="jump" href="/learn/">Course overview</a>
       </div>
+      <Progress/>
     </div>
     <Surface/>
   </section>
-  <div class="index">
-    <section><h2><a href="/learn/">Lessons <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-right"/></svg></a></h2><Notebook kind="learn"/></section>
-    <section id="experiments"><h2><a href="/experiments/">Experiments <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-right"/></svg></a></h2><Notebook kind="experiments"/></section>
-  </div>
-  <section class="demo">
-    <div>
-      <p class="tag">Interactive / Lesson 01</p>
-      <h2>Find the tipping point</h2>
-      <p>Can a bigger step make training worse? Change the learning rate from 0.40 to 0.41. Watch how far the weight moves from its target of 3.</p>
-      <a class="jump" href="/experiments/001-learning-rate/">Compare all six runs <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-right"/></svg></a>
-    </div>
-    <Plot/>
+  <section class="road">
+    <p class="tag">Learning path · 14 lessons · 3 labs</p>
+    <h2>From numbers to words</h2>
+    <div class="stages">{parts.map(part=>{
+      const group=steps.filter(s=>s.part===part.id);
+      return <a href={group[0].path}>
+        <span class="number">Part {part.id} · {group.length-1} lessons + lab</span>
+        <h3>{part.title}</h3><p>{part.goal}</p>
+        <span class="start-part">{group[0].label} →</span>
+      </a>;
+    })}</div>
+    <p>Start with basic arithmetic. Try the examples right here, or follow along in Python. No GPU or account needed.</p>
   </section>
+  <aside class="research"><h2>Research notebook</h2><p>Want to check a claim? Inspect the code, compare individual runs and see what the tests leave out.</p>
+    <a class="jump" href="/experiments/">Browse experiments →</a></aside>
 </Layout>

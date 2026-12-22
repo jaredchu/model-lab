@@ -1,16 +1,14 @@
 ---
-import Layout from '../../components/Layout.astro';
-import Byline from '../../components/Byline.astro';
+import Lesson from '../../components/Lesson.astro';
 import {pageFor} from '../../notebook.mjs';
 import {embeddings} from '../../../../experiments/005-embeddings.json';
 const page = pageFor(Astro.url.pathname);
 const examples = embeddings.find(row=>row.width===2)!.runs.find(run=>run.seed===0)!.examples!;
 ---
-<Layout title="Token embeddings: from two numbers to 28 predictions"
-  description="Work out a dot product, then check the scores of a trained character model. See what embeddings save and what they cannot remember."><article>
-<p class="tag">{page.series}</p><h1>Can four numbers stand in for 28?</h1>
-<Byline/>
-<p class="lead">In <a href="/learn/bigrams/">Lesson 04</a>, the last letter of <code>hell</code> picked a whole row of 28 scores. Suppose we give <code>l</code> just four numbers. How do we get 28 predictions back?</p>
+<Lesson heading="Can four numbers stand in for 28?" title="Token embeddings: from two numbers to 28 predictions"
+  takeaway="An embedding represents a token with a short vector. Sharing the output vectors across inputs can save parameters, but it doesn’t extend the context."
+  bridge="You’ve learned to score the next letter. In the final lab, you’ll use those predictions to generate a sequence.">
+<p class="lead">In <a href="/learn/bigrams/">the bigram model</a>, the last letter of <code>hell</code> picked a whole row of 28 scores. Suppose we give <code>l</code> just four numbers. How do we get 28 predictions back?</p>
 <h2>Give each letter two jobs</h2>
 <p>As an input, each character has a short list of learned numbers, its <strong>embedding</strong>. As a possible next character it has another vector of the same length. We score a pair by multiplying matching coordinates and adding the products. This is a dot product.</p>
 <p>Try two coordinates first. Here are made-up numbers for a pencil exercise:</p>
@@ -28,12 +26,12 @@ Output e   [0,  1]    score = ?`}</pre>
   </details>;
 })}
 <p>Compare <code>l → o</code> with <code>p → o</code>. The score is higher after <code>l</code>, but the probability is slightly lower. Can you explain that from the two denominators?</p>
+<details><summary>Check the denominators</summary><p>After l, the total is about 23.58. After p, it’s only 20.34. The larger total more than offsets the higher score for o, so its share is slightly smaller after l.</p></details>
 <h2>What did we save?</h2>
 <p>We learn two tables. At width 4 that’s 28 × 4 inputs plus 28 × 4 outputs: 224 parameters instead of 784. Each input uses the same output table. Change the output vector for <code>o</code> and you could change its score after many letters at once.</p>
 <pre>{`logits = inputs @ outputs.T
 probabilities = logits.softmax(dim=1)`}</pre>
-<p>The first line computes all the dot products. Each row of scores is a mixture of just four shared patterns. Like the stacked linear layers in <a href="/learn/neural-networks/">Lesson 03</a>, this limits what we can fit. We still compute 28 scores per input.</p>
+<p>In Python, <code>@</code> multiplies matrices and <code>.T</code> swaps rows and columns. The first line computes all the dot products. The next normalizes each row separately. Each row of scores is a mixture of just four shared patterns. Like the stacked linear layers in <a href="/learn/neural-networks/">the activation lesson</a>, this limits what we can fit. We still compute 28 scores per input.</p>
 <p>A longer vector doesn’t give the model a longer memory. Both <code>hell</code> and <code>bell</code> still pick the same vector for <code>l</code>.</p>
 {page.draft ? <p>Local exercise: <code>learn/05-embeddings.md</code>.</p> : <p><a href={page.source+'learn/05-embeddings.md'}>Try the Python exercise</a></p>}
-<a class="cta" href="/experiments/005-embeddings/">Compare three widths <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-right"/></svg></a>
-</article></Layout>
+</Lesson>

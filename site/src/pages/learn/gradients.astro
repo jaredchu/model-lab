@@ -1,0 +1,21 @@
+---
+import Lesson from '../../components/Lesson.astro';
+import WeightBench from '../../components/WeightBench.astro';
+---
+<Lesson heading="Which way is downhill?"
+  takeaway="A gradient measures how loss changes locally. A negative slope says a small increase in the weight will help. A positive slope says to decrease it."
+  bridge="The slope gives us a direction. Now we need to decide how far to move.">
+<p class="lead">Imagine standing on a hillside in fog. You can’t see the bottom. You can feel whether the ground goes up or down when you take a small step to the right.</p>
+<h2>Measure the slope</h2>
+<p>Our horizontal position is the weight. Height is the loss. Move the slider to 1.5 and then 2.5. Write down the loss at each end of that interval.</p>
+<WeightBench mode="slope"/>
+<p>The <strong>slope</strong> compares a change in height to a change in position. Around w = 2 we get:</p>
+<pre>{`slope ≈ change in loss / change in weight
+      = (0.625 − 5.625) / (2.5 − 1.5)
+      = −5`}</pre>
+<p>The negative sign means loss falls as we turn the dial a little to the right. Compare your answer to the slope shown below the table at weight 2. What happens on the other side of 3?</p>
+<details><summary>Check at w = 4</summary><p>At 3.5 the loss is 0.625. At 4.5 it’s 5.625. The slope around 4 is +5, so a small move to the left reduces loss.</p></details>
+<h2>From a slope to a gradient</h2>
+<p>Imagine narrowing the interval until you have the slope at one point. That’s a <strong>derivative</strong>. With one weight, it’s our whole <strong>gradient</strong>. With many weights, the gradient lists one slope per weight, holding the others fixed.</p>
+<details><summary>Optional math · Why the slider knows the exact slope</summary><p>Our targets are three times the inputs, so each error is (w − 3) × x. The average of x² is 2.5. That makes loss = 2.5 × (w − 3)². If you compare w + h to w − h, expanding the two squares gives a loss difference of 10h(w − 3). Divide by 2h to get 5(w − 3). The centered estimate is exact for this quadratic, not for every curve.</p></details>
+</Lesson>

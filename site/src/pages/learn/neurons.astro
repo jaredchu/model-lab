@@ -1,0 +1,19 @@
+---
+import Lesson from '../../components/Lesson.astro';
+---
+<Lesson heading="What if zero isn’t the right start?"
+  takeaway="A weight controls the response to an input. A bias sets the starting value. Both can be learned."
+  bridge="A neuron can pass its result to another neuron. Let’s follow a prediction through two layers.">
+<p class="lead">A taxi costs $2 before it moves, then $3 per kilometer. How much does a trip of zero kilometers cost?</p>
+<p>Our old rule, weight × distance, always returns zero when distance is zero. Training longer won’t help. The rule itself needs to change.</p>
+<h2>Add a starting value</h2>
+<p>Call the fixed fee a <strong>bias</strong>, written <i>b</i>. Add it after multiplying by the weight <i>w</i>. The distance is our input <i>x</i>.</p>
+<pre>{`prediction = w × x + b
+           = 3 × 4 + 2
+           = 14`}</pre>
+<p>This multiply-and-add calculation is the first part of an artificial <strong>neuron</strong>. In a network we often follow it with a rule called an activation. For now we’ll pass the number on unchanged.</p>
+<h2>Which dial would you turn?</h2>
+<p>Compare raising the bias by 1 with raising the weight by 1. What happens to fares for 0 km and 4 km?</p>
+<details><summary>Check both trips</summary><p>With a bias of 3, both fares rise by $1, to $3 and $15. With a weight of 4 and the original bias, the fares are $2 and $18. Changing the weight has more effect on a longer trip.</p></details>
+<p>On a graph the bias moves the whole line up or down. The weight changes its tilt. For this example we chose them by hand; training can adjust both using their own gradients.</p>
+</Lesson>

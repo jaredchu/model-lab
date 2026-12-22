@@ -104,3 +104,42 @@ test('the width comparison uses the new test scores and all five seeds',()=>{
     assert.ok(row.delta_bits>0);
   }
 });
+
+import {parts,steps,stepFor} from './src/course.mjs';
+import {membersOf,pageFor as notebookPage} from './src/notebook.mjs';
+import {readProgress,resume} from './src/progress.mjs';
+
+test('course order is shared by the syllabus, lesson identities and five experiment detours',()=>{
+  assert.equal(steps.length,17);
+  assert.equal(new Set(steps.map(s=>s.path)).size,steps.length);
+  assert.deepEqual(membersOf('/learn/').map(p=>p.path),steps.map(s=>s.path));
+  assert.deepEqual(steps.filter(s=>s.experiment).map(s=>s.experiment),membersOf('/experiments/').map(p=>p.path));
+  for(const part of parts){
+    const group=steps.filter(s=>s.part===part.id);
+    assert.match(group.at(-1).series,/^Lab /);
+  }
+  steps.forEach((step,i)=>{
+    assert.equal(step.index,i);
+    assert.equal(stepFor(step.path),step);
+    assert.equal(notebookPage(step.path).series,step.series);
+    if(step.experiment) assert.equal(stepFor(step.experiment),step);
+  });
+});
+
+test('resume ignores corrupt data, unknown destinations and duplicate completions',()=>{
+  for(const value of [null,'{','null','[]','false','{"done":1,"last":"https://example.com"}']){
+    assert.deepEqual(readProgress(value),{done:[],last:null});
+    assert.equal(resume(readProgress(value)),steps[0]);
+  }
+  const first=steps[0].path;
+  const state=readProgress(JSON.stringify({last:first,done:[first,first,'/about/']}));
+  assert.deepEqual(state.done,[first]);
+  assert.equal(resume(state),steps[1]);
+});
+
+test('resume stays on unfinished work, advances after completion and wraps to skipped steps',()=>{
+  const last=steps.at(-1).path;
+  assert.equal(resume({last,done:[]}),steps.at(-1));
+  assert.equal(resume({last,done:[last]}),steps[0]);
+  assert.equal(resume({last,done:steps.map(s=>s.path)}),undefined);
+});

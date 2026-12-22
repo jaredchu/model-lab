@@ -1,0 +1,11 @@
+---
+import {stepFor,steps} from '../course.mjs';
+const step=stepFor(Astro.url.pathname)!;
+const experiment=step.experiment===Astro.url.pathname;
+const prev=experiment ? step : steps[step.index-1];
+const next=steps[step.index+1];
+---
+<nav class="course-links" aria-label="Course navigation">
+  <a rel="prev" href={prev?.path ?? '/learn/'}><small>{experiment?'Back to lesson':'Previous'}</small>{prev?.label ?? 'Course overview'}</a>
+  <a rel="next" href={next?.path ?? '/learn/'}><small>{next ? `Next · ${next.series}` : 'End of course'}</small>{next?.label ?? 'Review the course'} <svg class="icon" aria-hidden="true" width="18" height="18"><use href="/tabler.svg#arrow-right"/></svg></a>
+</nav>
