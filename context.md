@@ -78,10 +78,16 @@ numbers no longer match the original exercise filenames or experiment numbers.
 The research reports are optional, with navigation back into the course.
 Completion is explicit and local to the browser. Parts IV–VI are plans only.
 
+[Release 97776fc](https://github.com/jaredchu/model-lab/commit/97776fcd2dfd339a407e6b62cba995746c76d475)
+shipped the 27-page course site on Pages `e80823db`. All 65 responses on each
+hostname matched the clean build after accounting for Cloudflare Insights.
+
 ## Next
 
-1. Study Parts I–III, starting with the first prediction. Collect feedback on
-   missing explanations before developing Part IV on attention. Keep the
+**Development paused for study at the owner’s request — 2026-12-23.**
+
+1. When the owner resumes, review feedback from Parts I–III and address any
+   missing explanations before starting Part IV on attention. Keep the
    [reading path checks](site/README.md#guided-course) alongside the experiments.
 2. Before any paid pilot, separately verify operator approval, restricted network
    access, enforceable expiry, billing, durable storage and independent cleanup.
